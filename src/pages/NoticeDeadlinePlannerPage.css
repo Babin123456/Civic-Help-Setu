@@ -317,3 +317,17 @@
     transform: none !important;
   }
 }
+
+
+/* Issue #5908: clearer section hierarchy for long, multi-stage forms. */
+.ndp-card { min-width: 0; padding: clamp(.9rem, 2.4vw, 1.25rem); }
+.ndp-card > h2, .ndp-card > h3 { padding-bottom: .65rem; margin-bottom: .85rem; border-bottom: 1px solid var(--border-main); line-height: 1.35; overflow-wrap: anywhere; }
+.ndp-grid-2 > .ndp-field { min-width: 0; padding: .75rem; border: 1px solid var(--border-light, var(--border-main)); border-radius: var(--radius-sm); background: var(--bg-secondary); }
+.ndp-field label, .ndp-field-label { line-height: 1.4; overflow-wrap: anywhere; }
+.ndp-input, .ndp-select { box-sizing: border-box; min-width: 0; }
+.ndp-option-label { align-items: flex-start; line-height: 1.45; overflow-wrap: anywhere; }
+.ndp-option-label:focus-within, .ndp-checkbox-label:focus-within { outline: 3px solid var(--accent-main); outline-offset: 2px; }
+.ndp-card fieldset { min-width: 0; margin: 1rem 0; padding: 1rem; border: 1px solid var(--border-main); border-radius: var(--radius-sm); }
+.ndp-card fieldset legend { padding: 0 .4rem; font-weight: 800; color: var(--text-primary); }
+@media (max-width: 520px) { .ndp-card { margin-inline: 0; } .ndp-card fieldset { padding: .75rem; } .ndp-actions { display: grid; grid-template-columns: minmax(0,1fr); } .ndp-actions > * { width: 100%; } }
+@media (prefers-contrast: more) { .ndp-card > h2, .ndp-card > h3, .ndp-grid-2 > .ndp-field, .ndp-card fieldset { border-width: 2px; } }
