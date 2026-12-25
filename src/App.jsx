@@ -10,6 +10,7 @@ import { ConfirmationDialogProvider } from './context/ConfirmationDialogContext'
 
 import SkipToContent from './components/common/SkipToContent';
 import Navbar from './components/Navbar';
+import MobileBottomNavigation from './components/navigation/MobileBottomNavigation';
 import Footer from './components/Footer';
 import ToastContainer from './components/ToastContainer';
 import AccessibilityToolbar from './components/AccessibilityToolbar';
@@ -1785,6 +1786,7 @@ function AppRoot() {
                         </Suspense>
                       </RouteErrorBoundary>
                     </main>
+                    <MobileBottomNavigation />
                     <Footer />
                     <BackToTop />
                     <ToastContainer />
