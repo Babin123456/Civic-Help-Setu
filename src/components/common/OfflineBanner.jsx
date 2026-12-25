@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { WifiOff, Wifi, RefreshCw, HardDrive, X } from 'lucide-react';
 import { useNetwork } from '../../context/NetworkContext';
 import OfflineCacheStatusModal from './OfflineCacheStatusModal';
+import './OfflineBanner.css';
 
 const OfflineBanner = () => {
   const { isOnline, wasOffline, checkConnection, isChecking } = useNetwork();
@@ -24,7 +25,10 @@ const OfflineBanner = () => {
 
   if (showRestored) {
     return (
-      <div 
+      <div
+        className="offline-banner offline-banner--restored"
+        role="status"
+        aria-live="polite"
         style={{
           background: '#10b981',
           color: '#ffffff',
@@ -50,7 +54,10 @@ const OfflineBanner = () => {
 
   return (
     <>
-      <div 
+      <div
+        className="offline-banner offline-banner--warning"
+        role="alert"
+        aria-live="assertive"
         style={{
           background: 'linear-gradient(90deg, #dc2626 0%, #b91c1c 100%)',
           color: '#ffffff',
@@ -66,14 +73,14 @@ const OfflineBanner = () => {
           boxShadow: '0 2px 10px rgba(220, 38, 38, 0.3)'
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+        <div className="offline-banner__message" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', minWidth: 0 }}>
           <WifiOff size={18} />
           <span>
             <strong>Offline Mode Active:</strong> You are currently disconnected. Your pre-cached guides and tokens remain accessible.
           </span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+        <div className="offline-banner__actions" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
           <button
             type="button"
             onClick={() => setShowStatusModal(true)}

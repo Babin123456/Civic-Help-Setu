@@ -1,0 +1,16 @@
+.offline-banner { box-sizing: border-box; width: 100%; }
+.offline-banner__message { flex: 1 1 22rem; line-height: 1.5; }
+.offline-banner__message span { min-width: 0; overflow-wrap: anywhere; }
+.offline-banner__actions { flex: 0 1 auto; flex-wrap: wrap; }
+.offline-banner button { min-height: 2.75rem; white-space: normal; }
+.offline-banner button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.offline-banner--restored { text-align: center; line-height: 1.5; }
+@media (max-width: 560px) {
+  .offline-banner { align-items: stretch !important; padding: .75rem !important; }
+  .offline-banner__message { flex-basis: 100%; align-items: flex-start !important; }
+  .offline-banner__actions { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .offline-banner__actions button { justify-content: center; padding-inline: .5rem !important; }
+}
+@media (max-width: 360px) {
+  .offline-banner__actions { grid-template-columns: minmax(0, 1fr); }
+}
