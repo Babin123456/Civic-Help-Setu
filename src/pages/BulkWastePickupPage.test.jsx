@@ -139,6 +139,17 @@ describe('BulkWastePickupPage (#3595)', () => {
     act(() => {
       firstCatCheckbox.click();
     });
+    expect(firstCatCheckbox.checked).toBe(true);
+    expect(firstCatCheckbox.parentElement.classList.contains('is-selected')).toBe(true);
+    expect(firstCatCheckbox.getAttribute('aria-label')).toContain('Include');
+    act(() => {
+      firstCatCheckbox.click();
+    });
+    expect(firstCatCheckbox.checked).toBe(false);
+    expect(firstCatCheckbox.parentElement.classList.contains('is-selected')).toBe(false);
+    act(() => {
+      firstCatCheckbox.click();
+    });
     const safetyBox = [...host.querySelectorAll('input[type="checkbox"]')].find((el) =>
       el.parentElement.textContent.includes('I confirm items will NOT be left on footpaths')
     );

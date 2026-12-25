@@ -798,9 +798,13 @@ export default function BulkWastePickupPage({
               <legend style={{ fontWeight: 700, padding: '0 0.4rem' }}>Items Included in Booking</legend>
               <div className="bw-checkbox-group">
                 {BULK_ITEM_CATEGORIES.map((cat) => (
-                  <label key={cat.id} className="bw-checkbox-chip">
+                  <label
+                    key={cat.id}
+                    className={`bw-checkbox-chip${bookingForm.itemCategories.includes(cat.id) ? ' is-selected' : ''}`}
+                  >
                     <input
                       type="checkbox"
+                      aria-label={`Include ${cat.label} in booking`}
                       checked={bookingForm.itemCategories.includes(cat.id)}
                       onChange={() => handleToggleBookingCategory(cat.id)}
                     />
