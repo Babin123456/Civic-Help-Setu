@@ -87,8 +87,11 @@ const LanguageSwitcher = ({ variant = 'default', defaultOpen = false }) => {
             top: 'calc(100% + 8px)',
             right: 0,
             zIndex: 1000,
-            width: 'min(300px, calc(100vw - 2rem))',
-            padding: '0.5rem',
+            width: 'min(340px, calc(100vw - 2rem))',
+            maxHeight: 'min(70vh, 32rem)',
+            overflowY: 'auto',
+            overscrollBehavior: 'contain',
+            padding: '0.55rem',
             borderRadius: '0.75rem',
             background: 'var(--bg-card, var(--bg-secondary))',
             border: '1px solid var(--border-main)',
@@ -109,6 +112,7 @@ const LanguageSwitcher = ({ variant = 'default', defaultOpen = false }) => {
                 key={l.code}
                 type="button"
                 aria-current={isSelected ? 'true' : undefined}
+                aria-label={`${l.native} (${l.label})${isSelected ? ', selected language' : ''}`
                 onClick={() => {
                   setLanguage(l.code);
                   setAnnouncement(getLanguageAnnouncement(l, coverage));
@@ -119,8 +123,9 @@ const LanguageSwitcher = ({ variant = 'default', defaultOpen = false }) => {
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   width: '100%',
-                  padding: '0.5rem 0.65rem',
-                  borderRadius: '0.45rem',
+                  padding: '0.65rem 0.75rem',
+                  minHeight: '3.25rem',
+                  borderRadius: '0.55rem',
                   border: 'none',
                   background: isSelected ? 'rgba(56, 189, 248, 0.15)' : 'transparent',
                   color: isSelected ? 'var(--accent-main)' : 'var(--text-primary)',
@@ -128,7 +133,8 @@ const LanguageSwitcher = ({ variant = 'default', defaultOpen = false }) => {
                   fontSize: '0.85rem',
                   cursor: 'pointer',
                   textAlign: 'left',
-                  transition: 'background 0.15s',
+                  transition: 'background 0.15s, box-shadow 0.15s',
+                  textAlign: 'left',
                 }}
                 onMouseOver={(e) => {
                   if (!isSelected) e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
