@@ -250,3 +250,25 @@
   white-space: nowrap;
   border: 0;
 }
+
+
+/* Issue #5897: make the question and answer states easier to scan. */
+.ewq-question-card {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.ewq-question-header { align-items: flex-start; gap: 0.85rem; }
+.ewq-q-title { min-width: 0; overflow-wrap: anywhere; }
+.ewq-options-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0.75rem; margin: 1rem 0 0; padding: 0; border: 0; }
+.ewq-option-label { min-width: 0; display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.9rem 1rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; background: #fff; cursor: pointer; transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease; }
+.ewq-option-label:hover { border-color: #64748b; }
+.ewq-option-label.selected { border: 2px solid #2563eb; padding: calc(.9rem - 1px) calc(1rem - 1px); background: #eff6ff; box-shadow: 0 0 0 2px rgba(37,99,235,.1); }
+.ewq-option-label:focus-within { outline: 3px solid rgba(37,99,235,.35); outline-offset: 2px; }
+.ewq-option-content { flex: 1; min-width: 0; }
+.ewq-option-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+.ewq-option-title, .ewq-option-desc { overflow-wrap: anywhere; }
+.ewq-option-desc { display: block; margin-top: .3rem; line-height: 1.45; }
+.ewq-check-icon { flex: 0 0 auto; }
+@media (max-width: 520px) { .ewq-question-card { padding: 1rem; } .ewq-question-header { gap: .55rem; } .ewq-nav-actions { gap: .5rem; } .ewq-nav-btn { min-height: 2.75rem; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .ewq-option-label, .ewq-progress-fill { transition: none; } }
+@media (forced-colors: active) { .ewq-option-label.selected { outline: 2px solid Highlight; border-color: Highlight; } .ewq-option-label:focus-within { outline-color: Highlight; } }

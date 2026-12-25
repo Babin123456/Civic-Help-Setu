@@ -21,6 +21,8 @@ describe('EligibilityWizardQuestionPresentation Component (#578)', () => {
     expect(html).toContain('NCT of Delhi');
     expect(html).toContain('Uttar Pradesh');
     expect(html).toContain('checked=""');
+    expect(html).toContain('ewq-option-label selected');
+    expect(html).toContain('ewq-options-group');
   });
 
   it('displays validation errors when present', () => {
