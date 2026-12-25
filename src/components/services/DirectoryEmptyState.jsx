@@ -127,8 +127,8 @@ const DirectoryEmptyState = ({
     >
       <div
         style={{
-          width: '4.5rem',
-          height: '4.5rem',
+          width: 'clamp(3.5rem, 12vw, 4.5rem)',
+          height: 'clamp(3.5rem, 12vw, 4.5rem)',
           borderRadius: '50%',
           background: 'var(--accent-light, rgba(56, 189, 248, 0.1))',
           color: 'var(--accent-main)',
@@ -138,10 +138,10 @@ const DirectoryEmptyState = ({
           flexShrink: 0,
         }}
       >
-        <Icon size={36} aria-hidden="true" />
+        <Icon size={36} style={{ width: 'clamp(1.75rem, 6vw, 2.25rem)', height: 'clamp(1.75rem, 6vw, 2.25rem)' }} aria-hidden="true" />
       </div>
 
-      <div style={{ maxWidth: '580px', width: '100%' }}>
+      <div style={{ maxWidth: '580px', width: '100%', minWidth: 0, textWrap: 'pretty' }}>
         <h2
           id="directory-empty-title"
           style={{
@@ -160,7 +160,8 @@ const DirectoryEmptyState = ({
             margin: '0 auto',
             lineHeight: '1.6',
             fontSize: '0.95rem',
-            wordBreak: 'break-word',
+            overflowWrap: 'anywhere',
+            textWrap: 'pretty',
           }}
         >
           {description}
@@ -175,8 +176,10 @@ const DirectoryEmptyState = ({
             color: 'var(--text-secondary)',
             fontSize: '0.9rem',
             lineHeight: '1.6',
+            width: '100%',
             maxWidth: '480px',
             margin: '0 auto',
+            overflowWrap: 'anywhere',
             paddingLeft: '1.25rem',
             display: 'flex',
             flexDirection: 'column',
