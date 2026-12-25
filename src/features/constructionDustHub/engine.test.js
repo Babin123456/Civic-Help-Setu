@@ -87,6 +87,18 @@ describe('stale and revoked advisories', () => {
     expect(freshness.warning).toContain('Withdrawn on 2026-11-17');
   });
 
+  it('archives superseded 2016 C&D rules and surfaces the 2025 rules with effective-date provenance', () => {
+    const archived = ADVISORIES.find((item) => item.id === 'cd-waste-rules-2016-archived');
+    const current = ADVISORIES.find((item) => item.id === 'environment-cd-waste-rules-2025');
+
+    expect(evaluateAdvisoryFreshness(archived, BASE_TODAY).status).toBe('revoked');
+    expect(archived.revokedDate).toBe('2026-04-01');
+    expect(current.publishedDate).toBe('2025-04-02');
+    expect(current.effectiveDate).toBe('2026-04-01');
+    expect(current.lastChecked).toBe(BASE_TODAY);
+    expect(current.url).toMatch(/^https:\/\//);
+  });
+
   it('flags advisory as stale when lastChecked exceeds maxAgeDays', () => {
     const freshness = evaluateAdvisoryFreshness(
       {
@@ -250,20 +262,28 @@ describe('anonymized submissions and privacy guardrails', () => {
 });
 
 describe('responsible party attribution & evidence separation', () => {
-  it('blocks naming a responsible party without verified official notice evidence', () => {
+  it('never accepts responsible-party names, including alongside a user-cited notice', () => {
     const blocked = createCoordinationReport(
       makeValidObservation({ claimedParty: 'ABC Builders Pvt Ltd' }),
       [],
       { today: BASE_TODAY },
     );
     expect(blocked.ok).toBe(false);
-    expect(blocked.errors.some((e) => e.includes('without verified official evidence'))).toBe(true);
+    expect(blocked.errors.some((e) => e.includes('does not store or publish a named responsible party'))).toBe(true);
 
     const textCheck = checkPartyAttribution({
       description: 'The violator is XYZ Infra near the junction.',
-      hasOfficialEvidence: false,
+      hasOfficialNoticeReference: true,
     });
     expect(textCheck.allowed).toBe(false);
+
+    const citedNoticeStillCannotNameParty = checkPartyAttribution({
+      description: 'Visible dust plume recorded along the public road edge.',
+      claimedParty: 'Named in notice',
+      hasOfficialNoticeReference: true,
+    });
+    expect(citedNoticeStillCannotNameParty.allowed).toBe(false);
+    expect(citedNoticeStillCannotNameParty.attributionStatus).toBe('party_name_rejected');
   });
 
   it('separates citizen observations, measured reading references, and official notices', () => {
@@ -289,12 +309,11 @@ describe('responsible party attribution & evidence separation', () => {
         observationDate: '2026-12-22',
         categoryId: 'debris_spill',
         recordType: RECORD_TYPES.OFFICIAL_NOTICE,
-        claimedParty: 'Named in Notice',
         officialNotice: {
           issuingAuthority: 'DPCC',
           referenceNumber: 'DPCC/2026/DUST/42',
           noticeDate: '2026-12-22',
-          sourceUrl: 'https://dpcc.delhigovt.nic.in',
+          sourceUrl: 'https://dpcc.delhigovt.nic.in/?case=private#reporter',
         },
       }),
       [obs.report, reading.report],
@@ -304,18 +323,28 @@ describe('responsible party attribution & evidence separation', () => {
     expect(obs.ok).toBe(true);
     expect(reading.ok).toBe(true);
     expect(notice.ok).toBe(true);
-    expect(notice.report.attributionStatus).toBe('cited_in_official_notice');
+    expect(notice.report.attributionStatus).toBe('user_cited_notice_reference_unverified');
+    expect(notice.report.claimedParty).toBeNull();
+    expect(notice.report.officialNotice.sourceVerificationStatus).toBe(
+      'user_cited_not_independently_verified',
+    );
+    expect(notice.report.officialNotice.sourceUrl).toBe('https://dpcc.delhigovt.nic.in/');
 
     const counts = categorizeRecordCounts([obs.report, reading.report, notice.report]);
     expect(counts).toEqual({
       observations: 1,
       measuredReadings: 1,
-      officialNotices: 1,
+      noticeReferences: 1,
     });
 
     const summary = buildAnonymizedSummary(obs.report, BASE_TODAY);
     expect(summary).toContain('Unverified observation — responsible party not identified');
     expect(summary).toContain('MUNICIPAL CONSTRUCTION DUST COORDINATION SUMMARY (ANONYMIZED)');
+    const noticeSummary = buildAnonymizedSummary(notice.report, BASE_TODAY);
+    expect(noticeSummary).toContain('User-cited notice reference — not independently verified');
+    expect(noticeSummary).not.toContain('Named in Notice');
+    expect(noticeSummary).toContain('Published 2025-04-02 · Effective 2026-04-01');
+    expect(noticeSummary).toContain('https://www.moef.gov.in/uploads/pdf-uploads/pdf_68400a20010e08.34881498.pdf');
   });
 });
 

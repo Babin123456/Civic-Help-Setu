@@ -28,7 +28,9 @@ describe('DustControlHub SSR & route contract', () => {
     expect(html).toContain('data-testid="stale-advisory-banner"');
     expect(html).toContain('data-testid="multi-agency-notice"');
     expect(html).toContain('Skip to reporting form');
-    expect(html).toContain('disabled=""');
+    expect(html).not.toContain('id="dust-party"');
+    expect(html).toContain('User-cited official notice reference');
+    expect(html).toContain('Environment (Construction and Demolition) Waste Management Rules, 2025');
   });
 
   it('renders repeat-site badges, separate metrics, and anonymized provenance for seeded reports', () => {

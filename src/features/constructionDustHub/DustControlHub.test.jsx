@@ -77,8 +77,8 @@ describe('DustControlHub UI', () => {
     expect(el.querySelectorAll('[data-testid="authority-card"]').length).toBeGreaterThanOrEqual(2);
     expect(el.querySelector('[data-testid="stale-advisory-banner"]')).not.toBeNull();
 
-    const partyInput = el.querySelector('#dust-party');
-    expect(partyInput.disabled).toBe(true);
+    expect(el.querySelector('#dust-party')).toBeNull();
+    expect(el.textContent).toContain('Responsible-party names are not collected');
   });
 
   it('supports low-bandwidth mode by hiding the file picker and enforcing text-only evidence', async () => {

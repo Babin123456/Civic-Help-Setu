@@ -5,7 +5,7 @@
  * Covers:
  * - Multi-agency routing across municipal, pollution-control, and construction-site complaints
  * - Advisory freshness / staleness / revocation evaluation
- * - Observation vs measured reading vs official violation separation
+ * - Observation vs measured reading vs user-cited notice-reference separation
  * - Duplicate report detection using normalized location + date + category + fingerprint
  * - Repeat-incident & follow-up lifecycle analysis (acknowledgement, inspection, action, recurrence)
  * - Anonymized coordination summary & low-bandwidth plain-text/JSON export
@@ -251,6 +251,21 @@ function tokenJaccard(aText, bText) {
   return intersection / union;
 }
 
+function sanitizeUserNoticeUrl(rawUrl) {
+  const safeUrl = sanitizeOfficialUrl(rawUrl);
+  if (!safeUrl) return '';
+  try {
+    const parsed = new URL(safeUrl);
+    parsed.username = '';
+    parsed.password = '';
+    parsed.search = '';
+    parsed.hash = '';
+    return parsed.href;
+  } catch {
+    return '';
+  }
+}
+
 /**
  * Detects exact and near-duplicate reports against existing records.
  */
@@ -358,13 +373,14 @@ function validateMeasuredReading(reading = {}) {
 }
 
 /**
- * Validates optional official violation/compliance notice metadata.
+ * Validates a user-cited notice reference. This is metadata supplied by the
+ * reporter and is never treated as independently verified by the hub.
  */
 function validateOfficialNotice(notice = {}) {
   const issuingAuthority = sanitizePlainText(notice.issuingAuthority || '', { max: 140, multiline: false });
   const referenceNumber = sanitizePlainText(notice.referenceNumber || '', { max: 80, multiline: false });
   const noticeDate = sanitizePlainText(notice.noticeDate || '', { max: 10, multiline: false });
-  const sourceUrl = sanitizeOfficialUrl(notice.sourceUrl || '');
+  const sourceUrl = sanitizeUserNoticeUrl(notice.sourceUrl || '');
   const errors = [];
 
   if (!issuingAuthority) errors.push('Issuing authority is required for an official notice reference.');
@@ -384,6 +400,7 @@ function validateOfficialNotice(notice = {}) {
           referenceNumber,
           noticeDate,
           sourceUrl: sourceUrl || null,
+          sourceVerificationStatus: 'user_cited_not_independently_verified',
         },
   };
 }
@@ -456,11 +473,12 @@ export function createCoordinationReport(input = {}, existingReports = [], optio
     else officialNotice = noticeCheck.normalized;
   }
 
-  const hasOfficialEvidence = recordType === RECORD_TYPES.OFFICIAL_NOTICE && Boolean(officialNotice);
+  const hasOfficialNoticeReference =
+    recordType === RECORD_TYPES.OFFICIAL_NOTICE && Boolean(officialNotice);
   const partyCheck = checkPartyAttribution({
     description,
     claimedParty: safeInput.claimedParty || '',
-    hasOfficialEvidence,
+    hasOfficialNoticeReference,
   });
   if (!partyCheck.allowed) {
     errors.push(...partyCheck.warnings);
@@ -539,7 +557,8 @@ export function createCoordinationReport(input = {}, existingReports = [], optio
     isAnonymous: true,
     strippedIdentityFields: strippedKeys,
     attributionStatus: partyCheck.attributionStatus,
-    claimedParty: hasOfficialEvidence ? sanitizePlainText(safeInput.claimedParty || '', { max: 140, multiline: false }) : null,
+    // Older local records may contain a party field. New records never retain it.
+    claimedParty: null,
     measuredReading,
     officialNotice,
     mitigationChecks: Array.isArray(safeInput.mitigationChecks)
@@ -729,13 +748,14 @@ export function analyzeRepeatIncidents(reports = []) {
 
 /**
  * Separates counts strictly by evidence classification so citizen observations
- * are never mixed into measured pollution readings or official violation counts.
+ * are never mixed into measured pollution readings or portrayed as confirmed
+ * violation findings.
  */
 export function categorizeRecordCounts(reports = []) {
   return {
     observations: reports.filter((r) => r.recordType === RECORD_TYPES.OBSERVATION).length,
     measuredReadings: reports.filter((r) => r.recordType === RECORD_TYPES.MEASURED_READING).length,
-    officialNotices: reports.filter((r) => r.recordType === RECORD_TYPES.OFFICIAL_NOTICE).length,
+    noticeReferences: reports.filter((r) => r.recordType === RECORD_TYPES.OFFICIAL_NOTICE).length,
   };
 }
 
@@ -755,7 +775,7 @@ export function buildAnonymizedSummary(report, referenceDate = todayIsoDate()) {
     'MUNICIPAL CONSTRUCTION DUST COORDINATION SUMMARY (ANONYMIZED)',
     `Prepared: ${referenceDate} | Record ID: ${report.id}`,
     `Classification: ${typeMeta.label} (${typeMeta.badge})`,
-    `Attribution status: ${report.attributionStatus === 'cited_in_official_notice' ? 'Cited in official notice — verify directly' : 'Unverified observation — responsible party not identified'}`,
+    `Attribution status: ${report.attributionStatus === 'user_cited_notice_reference_unverified' ? 'User-cited notice reference — not independently verified; responsible party not identified' : 'Unverified observation — responsible party not identified'}`,
     '',
     `Location (privacy-safe): ${report.jurisdiction} · ${report.location.ward} · ${report.location.landmark}`,
     `Observation date: ${report.observationDate}`,
@@ -771,7 +791,7 @@ export function buildAnonymizedSummary(report, referenceDate = todayIsoDate()) {
   }
   if (report.officialNotice) {
     lines.push(
-      `Official notice reference: ${report.officialNotice.issuingAuthority} · Ref ${report.officialNotice.referenceNumber} (${report.officialNotice.noticeDate})`,
+      `User-cited notice reference (not independently verified): ${report.officialNotice.issuingAuthority} · Ref ${report.officialNotice.referenceNumber} (${report.officialNotice.noticeDate})${report.officialNotice.sourceUrl ? ` · Source: ${report.officialNotice.sourceUrl}` : ''}`,
     );
   }
 
@@ -789,7 +809,7 @@ export function buildAnonymizedSummary(report, referenceDate = todayIsoDate()) {
     '',
     'Published advisories checked:',
     ...advisories.map(
-      (adv) => `- ${adv.title} [${adv.freshness.label}] · ${adv.authority} · Checked ${adv.lastChecked}`,
+      (adv) => `- ${adv.title} [${adv.freshness.label}] · ${adv.authority} · Published ${adv.publishedDate || 'unavailable'} · Effective ${adv.effectiveDate || 'verify locally'} · Checked ${adv.lastChecked} · Source: ${adv.safeUrl || 'unavailable'}`,
     ),
     '',
     'Disclaimer: Civic Help Setu does not submit complaints or confirm violations. Do not add reporter home address, faces, Aadhaar, PAN, OTP, or phone numbers.',

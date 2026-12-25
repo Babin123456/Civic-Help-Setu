@@ -1,6 +1,6 @@
 /**
  * Verified catalog for the Municipal Construction Dust Control Notice and
- * Citizen Evidence Coordination Hub (#5479).
+ * Citizen Evidence Coordination Hub (#5479, extended for #5499).
  *
  * Anti-fabrication & provenance rules:
  * - Only cite official government/regulator domains verified inside this repository.
@@ -53,7 +53,7 @@ export const ISSUE_CATEGORIES = Object.freeze([
     label: 'Debris, silt, or rubble spill on road or drain',
     description: 'Construction rubble or wet silt observed outside site boundaries on footpaths, roads, or drains.',
     defaultAgencyRoles: [AGENCY_CATEGORIES.MUNICIPAL, AGENCY_CATEGORIES.CONSTRUCTION_SITE],
-    mitigationHint: 'Reference C&D Waste Management Rules, 2016 segregation and boundary-storage provisions.',
+    mitigationHint: 'Check the Environment (Construction and Demolition) Waste Management Rules, 2025 and current local notices; do not infer a violation from an observation.',
   },
   {
     id: 'haulage_dust',
@@ -98,10 +98,10 @@ export const RECORD_TYPE_META = Object.freeze({
       'Reference to a published sensor or monitoring-station reading (e.g., PM2.5, PM10, AQI). Always verify calibration and source provenance.',
   },
   [RECORD_TYPES.OFFICIAL_NOTICE]: {
-    label: 'Official violation / compliance notice',
-    badge: 'Official notice reference',
+    label: 'User-cited official notice reference',
+    badge: 'Not independently verified',
     explanation:
-      'Reference to an order or violation notice published by a competent authority. Do not mark a party as liable without citing an official notice.',
+      'Record the authority, reference, date, and optional source link from a notice you have. Civic Help Setu does not verify its contents, determine a violation, or identify a responsible party.',
   },
 });
 
@@ -128,7 +128,7 @@ export const MITIGATION_CHECKLIST = Object.freeze([
   {
     id: 'cover_stockpiles',
     label: 'Loose soil, sand, or debris appears covered or contained within site boundary',
-    source: 'C&D Waste Management Rules, 2016 (MoEFCC G.S.R. 317(E))',
+    source: 'Environment (Construction and Demolition) Waste Management Rules, 2025; check current local directions',
   },
   {
     id: 'perimeter_barricade',
@@ -143,7 +143,7 @@ export const MITIGATION_CHECKLIST = Object.freeze([
   {
     id: 'drain_footpath_clear',
     label: 'Footpath, carriageway, and nearby storm drains clear of silt/rubble',
-    source: 'C&D Waste Management Rules, 2016 — Rule 4',
+    source: 'Environment (Construction and Demolition) Waste Management Rules, 2025; check current local directions',
   },
   {
     id: 'no_open_burning',
@@ -366,7 +366,7 @@ export const AUTHORITIES = Object.freeze([
     jurisdiction: 'OTHER',
     category: AGENCY_CATEGORIES.CONSTRUCTION_SITE,
     name: 'MoEFCC — Statutory Rules Reference',
-    handles: 'National C&D Waste Management Rules, 2016 baseline; local building permits sit with the ULB.',
+    handles: 'Central construction and demolition waste rules; local building permits and complaint handling sit with the relevant ULB.',
     complaintChannel: 'Verify local Urban Local Body building department directly',
     url: 'https://moef.gov.in/',
     sourceLabel: 'MoEFCC Official Portal',
@@ -432,19 +432,35 @@ export const ADVISORIES = Object.freeze([
     maxAgeDays: 60,
   },
   {
-    id: 'cpcb-cd-waste-rules-2016',
+    id: 'cd-waste-rules-2016-archived',
     jurisdiction: 'OTHER',
-    authority: 'MoEFCC / Central Pollution Control Board (CPCB)',
-    title: 'Construction & Demolition Waste Management Rules, 2016 (G.S.R. 317(E))',
+    authority: 'Ministry of Environment, Forest and Climate Change (MoEFCC)',
+    title: 'Construction and Demolition Waste Management Rules, 2016 (historical; superseded)',
     summary:
-      'Statutory national baseline for segregating debris into four streams, keeping materials within site boundaries, and preventing dust or drain blockage.',
-    scope: 'India (National baseline)',
-    url: 'https://cpcb.nic.in/',
-    sourceLabel: 'CPCB / MoEFCC Rules Reference',
+      'Archived historical rules. They were superseded from 1 April 2026 by the Environment (Construction and Demolition) Waste Management Rules, 2025. Do not use this entry as a current restriction.',
+    scope: 'India (historical national baseline)',
+    url: 'https://cpcb.nic.in/displaypdf.php?id=d2FzdGUvQyZEX3J1bGVzXzIwMTYucGRm',
+    sourceLabel: 'CPCB 2016 Rules (archived)',
     publishedDate: '2016-03-29',
     effectiveDate: '2016-03-29',
+    revokedDate: '2026-04-01',
+    lastChecked: '2026-12-25',
+    maxAgeDays: 365,
+  },
+  {
+    id: 'environment-cd-waste-rules-2025',
+    jurisdiction: 'OTHER',
+    authority: 'Ministry of Environment, Forest and Climate Change (MoEFCC)',
+    title: 'Environment (Construction and Demolition) Waste Management Rules, 2025',
+    summary:
+      'Official national rules notified on 2 April 2025 and effective from 1 April 2026. Check the rule text and any current state or local notices for requirements applicable to a specific site.',
+    scope: 'India (National baseline)',
+    url: 'https://www.moef.gov.in/uploads/pdf-uploads/pdf_68400a20010e08.34881498.pdf',
+    sourceLabel: 'MoEFCC Gazette notification, G.S.R. 219(E)',
+    publishedDate: '2025-04-02',
+    effectiveDate: '2026-04-01',
     revokedDate: null,
-    lastChecked: '2026-12-18',
+    lastChecked: '2026-12-25',
     maxAgeDays: 365,
   },
   {

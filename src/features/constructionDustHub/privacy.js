@@ -84,49 +84,51 @@ export function inspectPrivacyRisks(text) {
 }
 
 /**
- * Ensures text does not falsely identify a responsible party when official notice
- * evidence has not been provided.
+ * Ensures reports use neutral language and do not store a named responsible
+ * party. A user-cited notice reference is not independent verification.
  */
-export function checkPartyAttribution({ description = '', claimedParty = '', hasOfficialEvidence = false }) {
+export function checkPartyAttribution({
+  description = '',
+  claimedParty = '',
+  hasOfficialNoticeReference = false,
+}) {
   const cleanClaim = sanitizePlainText(claimedParty, { max: 200, multiline: false });
   const cleanDesc = sanitizePlainText(description, { max: 2000, multiline: true });
-  const warnings = [];
 
-  if (cleanClaim && !hasOfficialEvidence) {
+  if (cleanClaim) {
     return {
       allowed: false,
-      attributionStatus: 'unverified_observation',
+      attributionStatus: 'party_name_rejected',
       warnings: [
-        'Do not identify a responsible party without verified official evidence (issuing authority, notice/order reference, and source date).',
+        'This workspace does not store or publish a named responsible party. A user-entered notice reference does not independently verify an allegation.',
       ],
     };
   }
 
-  if (UNVERIFIED_PARTY_PATTERN.test(cleanDesc) && !hasOfficialEvidence) {
-    warnings.push(
-      'Description appears to attribute fault or ownership to a party without an official notice reference. Rephrase using neutral, observable facts.',
-    );
+  if (UNVERIFIED_PARTY_PATTERN.test(cleanDesc)) {
     return {
       allowed: false,
       attributionStatus: 'unverified_observation',
-      warnings,
+      warnings: [
+        'Description appears to attribute fault or ownership. Rephrase using neutral, observable facts; this workspace does not verify party responsibility.',
+      ],
     };
   }
 
-  if (cleanClaim && hasOfficialEvidence) {
+  if (hasOfficialNoticeReference) {
     return {
       allowed: true,
-      attributionStatus: 'cited_in_official_notice',
+      attributionStatus: 'user_cited_notice_reference_unverified',
       warnings: [
-        'Party name is retained strictly as cited in the referenced official notice — verify directly with the issuing authority.',
+        'This notice reference was entered by the user and was not independently verified. No responsible party is identified.',
       ],
     };
   }
 
   return {
     allowed: true,
-    attributionStatus: hasOfficialEvidence ? 'official_notice_referenced' : 'unverified_observation',
-    warnings,
+    attributionStatus: 'unverified_observation',
+    warnings: [],
   };
 }
 

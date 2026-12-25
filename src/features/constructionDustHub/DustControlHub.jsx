@@ -42,7 +42,6 @@ function initialForm(defaultDate) {
     categoryId: ISSUE_CATEGORIES[0].id,
     recordType: RECORD_TYPES.OBSERVATION,
     description: '',
-    claimedParty: '',
     evidenceType: 'Text-only note (low bandwidth)',
     attachmentSizeBytes: 0,
     attachmentName: '',
@@ -398,10 +397,10 @@ export default function DustControlHub({ initialReports, referenceDate: refDateP
         </div>
         <div className="dust-metric">
           <span className="dust-metric-value" data-testid="metric-notices">
-            {counts.officialNotices}
+            {counts.noticeReferences}
           </span>
-          <span className="dust-metric-label">Official notice references</span>
-          <span className="dust-metric-hint">Competent authority orders or notices</span>
+          <span className="dust-metric-label">User-cited notice references</span>
+          <span className="dust-metric-hint">Not independently verified; not violation findings</span>
         </div>
         <div className="dust-metric">
           <span className="dust-metric-value" data-testid="metric-repeat-sites">
@@ -608,7 +607,7 @@ export default function DustControlHub({ initialReports, referenceDate: refDateP
 
           {isOfficialNoticeMode && (
             <fieldset className="dust-fieldset">
-              <legend>Official notice / violation order provenance</legend>
+              <legend>Notice reference (user-cited; not independently verified)</legend>
               <div className="dust-grid">
                 <div className="dust-field">
                   <label htmlFor="dust-notice-auth">Issuing authority</label>
@@ -653,7 +652,7 @@ export default function DustControlHub({ initialReports, referenceDate: refDateP
                   />
                 </div>
                 <div className="dust-field">
-                  <label htmlFor="dust-notice-url">Official HTTPS link (optional)</label>
+                  <label htmlFor="dust-notice-url">Source link, if available (HTTPS)</label>
                   <input
                     id="dust-notice-url"
                     type="url"
@@ -668,6 +667,10 @@ export default function DustControlHub({ initialReports, referenceDate: refDateP
                   />
                 </div>
               </div>
+              <p className="dust-hint">
+                This reference is entered by the user. The hub does not verify the notice contents,
+                confirm a violation, or name a responsible party.
+              </p>
             </fieldset>
           )}
 
@@ -684,29 +687,15 @@ export default function DustControlHub({ initialReports, referenceDate: refDateP
               required
             />
             <span id="dust-desc-hint" className="dust-hint">
-              Describe observable facts only. Do not blame or name a builder/contractor without an
-              official notice reference.
+              Describe observable facts only. Do not name or blame a builder, contractor, or other
+              party; this hub cannot independently verify responsibility.
             </span>
           </div>
 
-          <div className="dust-field" style={{ marginTop: '0.9rem' }}>
-            <label htmlFor="dust-party">
-              Party cited in official notice (disabled unless Official notice reference is selected)
-            </label>
-            <input
-              id="dust-party"
-              type="text"
-              maxLength={140}
-              disabled={!isOfficialNoticeMode}
-              value={isOfficialNoticeMode ? form.claimedParty : ''}
-              onChange={(e) => updateField('claimedParty', e.target.value)}
-              placeholder={
-                isOfficialNoticeMode
-                  ? 'Optional: exact party name printed on official notice'
-                  : 'Blocked — do not identify a responsible party without verified evidence'
-              }
-            />
-          </div>
+          <p className="dust-hint" role="note">
+            Responsible-party names are not collected or included in reports, even when a notice
+            reference is entered.
+          </p>
 
           {!livePrivacyCheck.safe && (
             <div className="dust-alert dust-alert--error" role="alert">
@@ -991,8 +980,8 @@ export default function DustControlHub({ initialReports, referenceDate: refDateP
                   <div className="dust-badges">
                     <span className="dust-badge">{report.recordTypeLabel}</span>
                     <span className="dust-badge">
-                      {report.attributionStatus === 'cited_in_official_notice'
-                        ? 'Cited in official notice'
+                      {report.attributionStatus === 'user_cited_notice_reference_unverified'
+                        ? 'User-cited notice · unverified'
                         : 'Party not identified'}
                     </span>
                     <span className="dust-badge">Anonymous</span>
@@ -1032,8 +1021,17 @@ export default function DustControlHub({ initialReports, referenceDate: refDateP
 
                   {report.officialNotice && (
                     <p className="dust-hint">
-                      <strong>Official notice:</strong> {report.officialNotice.issuingAuthority} ·
-                      Ref {report.officialNotice.referenceNumber} ({report.officialNotice.noticeDate})
+                      <strong>User-cited notice reference (not independently verified):</strong>{' '}
+                      {report.officialNotice.issuingAuthority} · Ref{' '}
+                      {report.officialNotice.referenceNumber} ({report.officialNotice.noticeDate})
+                      {report.officialNotice.sourceUrl && (
+                        <>
+                          {' · '}
+                          <a href={report.officialNotice.sourceUrl} target="_blank" rel="noopener noreferrer">
+                            User-provided source link
+                          </a>
+                        </>
+                      )}
                     </p>
                   )}
 
