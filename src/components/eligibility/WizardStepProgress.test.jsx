@@ -10,6 +10,10 @@ describe('WizardStepProgress', () => {
     expect(html).toContain('Your details: current');
     expect(html).toContain('Your results: upcoming');
     expect(html).toContain('aria-current="step"');
+    expect(html).toContain('data-step-status="completed"');
+    expect(html).toContain('data-step-status="current"');
+    expect(html).toContain('data-step-status="upcoming"');
+    expect(html).toContain('<svg');
   });
 
   it('shows a numeric progress summary', () => {
@@ -46,7 +50,6 @@ describe('WizardStepProgress', () => {
     expect(invalid).toContain('Step 1 of 1');
   });
 
-
   it('guards against infinite totals and current-step values', () => {
     const html = renderToStaticMarkup(<WizardStepProgress currentStep={Infinity} totalSteps={Infinity} />);
     expect(html).toContain('Step 1 of 1');
@@ -58,4 +61,17 @@ describe('WizardStepProgress', () => {
     expect(html).toContain('Step 12 of 12');
   });
 
+  it('wraps long custom labels without removing the current-step indicator', () => {
+    const html = renderToStaticMarkup(
+      <WizardStepProgress
+        currentStep={1}
+        totalSteps={2}
+        labels={['A very long step label for a narrow mobile screen', 'Next']}
+      />
+    );
+
+    expect(html).toContain('overflow-wrap:anywhere');
+    expect(html).toContain('A very long step label for a narrow mobile screen: current');
+    expect(html).toContain('Step 1 of 2');
+  });
 });
