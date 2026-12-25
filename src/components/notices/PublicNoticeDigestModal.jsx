@@ -72,6 +72,15 @@ const PublicNoticeDigestModal = ({ isOpen, onClose, serviceId = null, serviceNam
         padding: '1rem',
       }}
     >
+      <style>{`
+        .civic-notice-card h3 { overflow-wrap: anywhere; }
+        .civic-notice-card a { white-space: normal; text-align: center; }
+        @media (max-width: 560px) {
+          .civic-notice-card > div:first-child { align-items: stretch !important; }
+          .civic-notice-card > div:first-child > a { width: 100%; justify-content: center; }
+        }
+        @media (prefers-reduced-motion: reduce) { .civic-notice-card * { transition: none !important; } }
+      `}</style>
       <div
         className="glass-panel"
         style={{
@@ -256,9 +265,11 @@ const PublicNoticeDigestModal = ({ isOpen, onClose, serviceId = null, serviceNam
             notices.map((notice) => (
               <article
                 key={notice.id}
-                className="card"
+                className="card civic-notice-card"
+                aria-label={`Official notice: ${notice.title}`}
                 style={{
-                  padding: '1.25rem',
+                  padding: 'clamp(1rem, 2.5vw, 1.35rem)',
+                  minWidth: 0,
                   borderRadius: '0.85rem',
                   border: '1px solid var(--border-light, rgba(255, 255, 255, 0.1))',
                   background: 'rgba(255, 255, 255, 0.02)',
@@ -267,7 +278,7 @@ const PublicNoticeDigestModal = ({ isOpen, onClose, serviceId = null, serviceNam
                   gap: '0.75rem',
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem', flexWrap: 'wrap' }}>
                   <div>
                     <span
                       style={{
@@ -285,11 +296,12 @@ const PublicNoticeDigestModal = ({ isOpen, onClose, serviceId = null, serviceNam
                     </span>
                     <h3
                       style={{
-                        fontSize: '1rem',
-                        fontWeight: '700',
+                        fontSize: '1.05rem',
+                        fontWeight: '800',
                         margin: '0.4rem 0 0',
                         color: 'var(--text-primary)',
-                        lineHeight: 1.35,
+                        lineHeight: 1.4,
+                        overflowWrap: 'anywhere',
                       }}
                     >
                       {notice.title}
@@ -309,6 +321,8 @@ const PublicNoticeDigestModal = ({ isOpen, onClose, serviceId = null, serviceNam
                         alignItems: 'center',
                         gap: '0.35rem',
                         flexShrink: 0,
+                        minHeight: '2.75rem',
+                        maxWidth: '100%',
                       }}
                     >
                       <ExternalLink size={14} /> View Gazette Source
