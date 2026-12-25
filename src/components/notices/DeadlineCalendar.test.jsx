@@ -103,6 +103,9 @@ describe('DeadlineCalendar', () => {
       <DeadlineCalendar notice={makeNotice()} storage={makeStorage()} defaultView="calendar" />
     );
 
+    expect(html).toContain('aria-label="Show previous month"');
+    expect(html).toContain('aria-label="Show next month"');
+    expect(html).toContain('Calendar month navigation');
     expect(html).toContain('role="grid"');
     expect(html).toContain('2026');
     expect(html).toContain('role="columnheader"');

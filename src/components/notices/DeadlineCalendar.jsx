@@ -798,6 +798,8 @@ const ListView = ({ deadlines, ...cardProps }) => (
 
 const MonthlyView = ({ deadlines, onToggleSource }) => {
   const months = buildMonths(deadlines);
+  const [monthIndex, setMonthIndex] = useState(0);
+  const visibleMonthIndex = Math.min(monthIndex, Math.max(0, months.length - 1));
   const byDate = {};
   deadlines.forEach((deadline) => {
     byDate[deadline.normalizedDate] = byDate[deadline.normalizedDate] || [];
@@ -807,8 +809,14 @@ const MonthlyView = ({ deadlines, onToggleSource }) => {
   const todayKey = `${today.getUTCFullYear()}-${String(today.getUTCMonth() + 1).padStart(2, '0')}-${String(today.getUTCDate()).padStart(2, '0')}`;
 
   return (
-    <div style={{ marginTop: '1.25rem', display: 'grid', gap: '1rem', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
-      {months.map(({ year, month }) => {
+    <div style={{ marginTop: '1.25rem' }}>
+      <div aria-label="Calendar month navigation" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '.75rem', flexWrap: 'wrap', marginBottom: '.75rem' }}>
+        <button type="button" className="btn btn-secondary" onClick={() => setMonthIndex((index) => Math.max(0, index - 1))} disabled={visibleMonthIndex === 0} aria-label="Show previous month">Previous month</button>
+        <strong aria-live="polite">{months[visibleMonthIndex] ? `${MONTH_NAMES[months[visibleMonthIndex].month]} ${months[visibleMonthIndex].year}` : 'No calendar dates'}</strong>
+        <button type="button" className="btn btn-secondary" onClick={() => setMonthIndex((index) => Math.min(months.length - 1, index + 1))} disabled={visibleMonthIndex >= months.length - 1} aria-label="Show next month">Next month</button>
+      </div>
+      <div style={{ display: 'grid', gap: '1rem', gridTemplateColumns: 'minmax(0, 1fr)' }}>
+      {months.filter((_, index) => index === visibleMonthIndex).map(({ year, month }) => {
         const firstDay = new Date(Date.UTC(year, month, 1)).getUTCDay();
         const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
         const cells = [];
@@ -885,6 +893,7 @@ const MonthlyView = ({ deadlines, onToggleSource }) => {
           </section>
         );
       })}
+      </div>
     </div>
   );
 };
