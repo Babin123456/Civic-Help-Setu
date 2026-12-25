@@ -11,6 +11,7 @@ import {
   Building2
 } from 'lucide-react';
 import { explainEligibilityAssessment } from '../../services/groundedEligibilityExplainerService';
+import './GroundedEligibilityExplanationCard.css';
 
 const STATUS_THEMES = {
   eligible: {
@@ -62,7 +63,7 @@ export default function GroundedEligibilityExplanationCard({ assessment }) {
 
   return (
     <article
-      className="card"
+      className="card eligibility-result-card"
       style={{
         padding: '1.25rem 1.5rem',
         borderRadius: '12px',
@@ -75,15 +76,16 @@ export default function GroundedEligibilityExplanationCard({ assessment }) {
       }}
     >
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+      <div className="eligibility-result-card__header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <StatusIcon size={20} color={theme.color} />
-          <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+          <h4 className="eligibility-result-card__title" style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
             {exp.schemeName}: Grounded Eligibility Analysis
           </h4>
         </div>
 
         <span
+          className="eligibility-result-card__status"
           style={{
             fontSize: '0.75rem',
             fontWeight: 800,
@@ -106,11 +108,11 @@ export default function GroundedEligibilityExplanationCard({ assessment }) {
 
       {/* Key Takeaways */}
       {exp.keyTakeaways.length > 0 && (
-        <div style={{ backgroundColor: 'var(--bg-main, #ffffff)', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid var(--border-main)' }}>
+        <div className="eligibility-result-card__next-steps" style={{ backgroundColor: 'var(--bg-main, #ffffff)', padding: '0.85rem 1rem', borderRadius: '8px', border: '1px solid var(--border-main)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', fontWeight: 700, marginBottom: '0.35rem', color: 'var(--text-primary)' }}>
-            <FileCheck size={14} color="var(--accent-main)" /> Actionable Summary:
+            <FileCheck size={14} color="var(--accent-main)" /> Recommended next steps:
           </div>
-          <ul style={{ margin: 0, paddingLeft: '1.25rem', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+          <ul className="eligibility-result-card__next-steps-list" style={{ margin: 0, paddingLeft: '1.25rem', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
             {exp.keyTakeaways.map((takeaway, idx) => (
               <li key={idx} style={{ marginBottom: '0.2rem' }}>{takeaway}</li>
             ))}

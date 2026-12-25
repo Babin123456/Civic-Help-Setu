@@ -1,0 +1,12 @@
+.eligibility-result-card { min-width: 0; overflow-wrap: anywhere; }
+.eligibility-result-card__header { align-items: flex-start !important; }
+.eligibility-result-card__title { min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }
+.eligibility-result-card__status { flex: 0 0 auto; max-width: 100%; white-space: normal; text-align: center; line-height: 1.4; }
+.eligibility-result-card__next-steps { min-width: 0; }
+.eligibility-result-card__next-steps-list { display: grid; gap: .45rem; line-height: 1.55; }
+.eligibility-result-card__next-steps-list li { padding-left: .1rem; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .eligibility-result-card { padding: 1rem !important; }
+  .eligibility-result-card__header { display: grid !important; grid-template-columns: minmax(0, 1fr); }
+  .eligibility-result-card__status { justify-self: start; }
+}
