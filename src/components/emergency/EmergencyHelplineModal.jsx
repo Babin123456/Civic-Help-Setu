@@ -241,9 +241,9 @@ export default function EmergencyHelplineModal({ isOpen, onClose }) {
                 <div
                   key={item.id}
                   style={{
-                    padding: '0.85rem 1rem',
-                    borderRadius: '0.75rem',
-                    background: 'rgba(255, 255, 255, 0.02)',
+                    padding: '1rem',
+                    borderRadius: '0.85rem',
+                    background: 'var(--glass-bg, rgba(255, 255, 255, 0.02))',
                     border: '1px solid var(--border-light, #334155)',
                     display: 'flex',
                     justifyContent: 'space-between',
@@ -252,7 +252,7 @@ export default function EmergencyHelplineModal({ isOpen, onClose }) {
                     gap: '0.75rem',
                   }}
                 >
-                  <div style={{ flex: '1 1 300px' }}>
+                  <div style={{ flex: '1 1 300px', minWidth: 0 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                       <span
                         style={{
@@ -300,16 +300,18 @@ export default function EmergencyHelplineModal({ isOpen, onClose }) {
                     <p style={{ margin: '0.5rem 0 0', fontSize: '0.78rem', color: '#b45309', fontWeight: '700' }}>
                       Needs review — details are not verified.
                     </p>
-                    <p style={{ margin: '0.2rem 0 0', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                      Source: {item.sourceUrl
-                        ? <a href={item.sourceUrl} target="_blank" rel="noreferrer">{item.sourceLabel}</a>
-                        : item.sourceLabel}
-                      {' · '}Last verified: {item.lastVerifiedAt || 'Not verified'}
-                    </p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.35rem', marginTop: '0.55rem', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+                      <span>Information source:</span>
+                      {item.sourceUrl
+                        ? <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open information source for ${item.name} in a new tab`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', color: 'var(--accent-main)', fontWeight: 650, textDecoration: 'underline', overflowWrap: 'anywhere' }}>{item.sourceLabel}</a>
+                        : <span>{item.sourceLabel}</span>}
+                      <span aria-hidden="true">·</span>
+                      <span>Last verified: {item.lastVerifiedAt || 'Not verified'}</span>
+                    </div>
                   </div>
 
                   {/* Actions */}
-                  <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
+                  <div role="group" aria-label={`Actions for ${item.name}`} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', justifyContent: 'flex-end' }}>
                     <button
                       type="button"
                       onClick={() => handleCopyNumber(item.id, item.number)}
@@ -351,7 +353,7 @@ export default function EmergencyHelplineModal({ isOpen, onClose }) {
                       }}
                     >
                       <PhoneCall size={14} />
-                      <span>Call Now</span>
+                      <span>Call number</span>
                     </a>
                   </div>
                   {copyErrorId === item.id && (
