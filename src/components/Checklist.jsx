@@ -200,6 +200,7 @@ const Checklist = ({ items = [], checklistId, label = 'Checklist', requirements,
         {items.map((item) => {
           const isChecked = checked.includes(item);
           const reqType = requirements?.[item]?.type;
+          const requirementLabel = reqType === 'mandatory' ? 'Required' : reqType === 'optional' ? 'Optional' : reqType === 'conditional' ? 'Conditional' : reqType === 'unverified' ? 'Not verified' : null;
           return (
             <li
               key={item}
@@ -225,6 +226,14 @@ const Checklist = ({ items = [], checklistId, label = 'Checklist', requirements,
                 </span>
                 <span className="cl-text">
                   {item}
+                  {requirementLabel && (
+                    <span
+                      className={`cl-requirement-indicator cl-requirement-indicator--${reqType}`}
+                      style={{ display: 'inline-flex', alignItems: 'center', marginInlineStart: '0.5rem', padding: '0.12rem 0.45rem', border: '1px solid var(--border-main)', borderRadius: '999px', fontSize: '0.68rem', fontWeight: 700, lineHeight: 1.4, color: 'var(--text-secondary)', verticalAlign: 'middle' }}
+                    >
+                      {requirementLabel}
+                    </span>
+                  )}
                   {requirements && <RequirementNote requirement={requirements[item]} />}
                 </span>
                 <span className="cl-state">{isChecked ? 'Done' : 'To do'}</span>
