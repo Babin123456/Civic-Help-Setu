@@ -92,7 +92,10 @@ const AccessibilityToolbar = () => {
             style={{
               padding: '1.25rem',
               borderRadius: '1rem',
-              width: '300px',
+              width: 'min(340px, calc(100vw - 2rem))',
+              maxHeight: 'min(78vh, 620px)',
+              overflowY: 'auto',
+              overscrollBehavior: 'contain',
               border: '2px solid var(--accent-main)',
               background: 'var(--card-bg, #0f172a)',
               boxShadow: 'var(--shadow-2xl)',
@@ -129,7 +132,7 @@ const AccessibilityToolbar = () => {
             </div>
 
             {/* Font Size Scaling */}
-            <div style={{ marginBottom: '1rem' }}>
+            <div role="group" aria-label="Text size settings" style={{ marginBottom: '1.25rem', paddingBottom: '1rem', borderBottom: '1px solid var(--border-light)' }}>
               <span style={{ display: 'block', fontSize: '0.75rem', fontWeight: '700', color: 'var(--text-tertiary)', textTransform: 'uppercase', marginBottom: '0.4rem' }}>
                 Text Size
               </span>
@@ -162,9 +165,11 @@ const AccessibilityToolbar = () => {
             </div>
 
             {/* High Contrast Mode Toggle */}
-            <div style={{ marginBottom: '0.75rem' }}>
+            <div role="group" aria-label="Contrast settings" style={{ marginBottom: '0.85rem', paddingBottom: '0.75rem', borderBottom: '1px solid var(--border-light)' }}>
               <button
                 type="button"
+                role="switch"
+                aria-checked={isHighContrast}
                 onClick={handleContrastClick}
                 style={{
                   width: '100%',
@@ -188,16 +193,17 @@ const AccessibilityToolbar = () => {
               </button>
             </div>
 
-            <div style={{ marginBottom: '0.75rem' }}>
+            <div role="group" aria-label="Motion settings" style={{ marginBottom: '0.85rem', paddingBottom: '0.75rem', borderBottom: '1px solid var(--border-light)' }}>
               <button
                 type="button"
                 role="switch"
                 aria-checked={isReducedMotion}
+                aria-label="Reduce motion and animations"
                 onClick={toggleReducedMotion}
                 style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: '0.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', border: '1.5px solid var(--border-light)', background: 'var(--glass-bg)', color: 'var(--text-primary)', cursor: 'pointer', fontSize: '0.85rem' }}
               >
                 <span>Reduce motion and animations</span>
-                <span>{isReducedMotion ? 'On' : 'Off'}</span>
+                <span aria-hidden="true">{isReducedMotion ? 'On' : 'Off'}</span>
               </button>
             </div>
 
