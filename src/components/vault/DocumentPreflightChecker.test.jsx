@@ -10,6 +10,10 @@ describe('DocumentPreflightChecker Component', () => {
     expect(html).toContain('Allowed formats: PDF, JPG, or PNG, up to 2 MB.');
     expect(html).toContain('accept=".pdf,.jpg,.jpeg,.png"');
     expect(html).toContain('aria-describedby="preflight-file-hint"');
+    expect(html).toContain('Choose a document to upload');
+    expect(html).toContain('Select a PDF, JPG, or PNG file (maximum 2 MB).');
+    expect(html).toContain('Browse files');
+    expect(html).toContain('aria-label="Choose document file"');
   });
 
   it('rejects empty, oversized, unsupported, and mismatched files via validation', () => {

@@ -207,26 +207,84 @@ export default function DocumentPreflightChecker({ onAuditComplete }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
             <label
               style={{
-                display: 'inline-flex',
+                position: 'relative',
+                display: 'flex',
+                flexDirection: 'column',
                 alignItems: 'center',
-                gap: '8px',
-                padding: '8px 14px',
-                background: '#f1f5f9',
-                borderRadius: '8px',
-                border: fileError ? '1px dashed #dc2626' : '1px dashed #94a3b8',
+                justifyContent: 'center',
+                gap: '0.55rem',
+                width: '100%',
+                boxSizing: 'border-box',
+                padding: '1.25rem 1rem',
+                borderRadius: '12px',
+                border: fileError
+                  ? '2px dashed #dc2626'
+                  : selectedFile
+                    ? '2px solid #16a34a'
+                    : '2px dashed #94a3b8',
+                background: fileError
+                  ? 'rgba(220, 38, 38, 0.05)'
+                  : selectedFile
+                    ? 'rgba(22, 163, 74, 0.06)'
+                    : 'rgba(148, 163, 184, 0.06)',
                 cursor: 'pointer',
-                fontSize: '0.84rem',
                 color: '#334155',
-                fontWeight: 500
+                textAlign: 'center',
+                transition: 'border-color 0.2s ease, background 0.2s ease',
               }}
             >
-              <Upload size={16} />
-              <span>{selectedFile ? selectedFile.name : 'Attach Document File'}</span>
+              <span
+                aria-hidden="true"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: '2.5rem',
+                  height: '2.5rem',
+                  borderRadius: '50%',
+                  background: selectedFile ? 'rgba(22, 163, 74, 0.12)' : '#e2e8f0',
+                  color: selectedFile ? '#15803d' : '#475569',
+                }}
+              >
+                {selectedFile ? <Check size={20} /> : <Upload size={20} />}
+              </span>
+              <span style={{ fontSize: '0.92rem', fontWeight: 700, color: '#1e293b' }}>
+                {selectedFile ? 'Document ready for inspection' : 'Choose a document to upload'}
+              </span>
+              <span
+                aria-live="polite"
+                style={{
+                  maxWidth: '100%',
+                  overflowWrap: 'anywhere',
+                  fontSize: '0.8rem',
+                  color: selectedFile ? '#166534' : '#64748b',
+                }}
+              >
+                {selectedFile
+                  ? `${selectedFile.name} · ${Math.max(1, Math.round(selectedFile.size / 1024))} KB`
+                  : 'Select a PDF, JPG, or PNG file (maximum 2 MB).'}
+              </span>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: '0.4rem 0.8rem',
+                  borderRadius: '7px',
+                  background: '#e2e8f0',
+                  color: '#334155',
+                  fontSize: '0.78rem',
+                  fontWeight: 700,
+                }}
+              >
+                Browse files
+              </span>
               <input
                 type="file"
                 onChange={handleFileChange}
                 style={{ display: 'none' }}
                 accept=".pdf,.jpg,.jpeg,.png"
+                aria-label="Choose document file"
                 aria-invalid={fileError ? 'true' : undefined}
                 aria-describedby={fileError ? 'preflight-file-hint preflight-file-error' : 'preflight-file-hint'}
               />
