@@ -713,6 +713,8 @@ export default function CatalogueVisualQaWorkspace() {
               <button
                 type="button"
                 className="qa-button"
+                aria-label="Go to previous page"
+                aria-disabled={!report.pagination.hasPrevious}
                 onClick={() =>
                   handleChange({
                     page: report.pagination.empty
@@ -724,7 +726,7 @@ export default function CatalogueVisualQaWorkspace() {
               >
                 <ChevronLeft size={15} aria-hidden="true" /> Previous
               </button>
-              <span>
+              <span className="qa-pagination__summary" aria-live="polite" aria-atomic="true">
                 {report.pagination.empty ? (
                   <>
                     Page <strong>{report.pagination.page}</strong> is outside 1–
@@ -732,7 +734,7 @@ export default function CatalogueVisualQaWorkspace() {
                   </>
                 ) : (
                   <>
-                    Page <strong>{report.pagination.page}</strong> of{' '}
+                    Page <strong aria-current="page" className="qa-pagination__current">{report.pagination.page}</strong> of{' '}
                     <strong>{report.pagination.totalPages}</strong>
                   </>
                 )}{' '}
@@ -741,6 +743,8 @@ export default function CatalogueVisualQaWorkspace() {
               <button
                 type="button"
                 className="qa-button"
+                aria-label="Go to next page"
+                aria-disabled={!report.pagination.hasNext}
                 onClick={() => handleChange({ page: Math.min(report.pagination.totalPages, report.pagination.page + 1) })}
                 disabled={!report.pagination.hasNext}
               >

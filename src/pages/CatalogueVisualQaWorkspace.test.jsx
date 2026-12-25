@@ -122,7 +122,10 @@ describe('CatalogueVisualQaWorkspace (#841)', () => {
 
   it('renders pagination, sources and the official catalogue cross-link', () => {
     const html = render('/services/catalogue-visual-qa?page=2&pageSize=6');
-    expect(html).toContain('Page <strong>2</strong> of');
+    expect(html).toContain('Page <strong aria-current="page" class="qa-pagination__current">2</strong> of');
+    expect(html).toContain('aria-label="Go to previous page"');
+    expect(html).toContain('aria-label="Go to next page"');
+    expect(html).toContain('qa-pagination__summary');
     expect(html).toContain('24 synthetic fixtures');
     expect(html).toContain('Previous');
     expect(html).toContain('Next');
@@ -132,6 +135,12 @@ describe('CatalogueVisualQaWorkspace (#841)', () => {
     expect(html).toContain('href="/services"');
   });
 
+  it('marks the first page as current and disables backward navigation', () => {
+    const html = render('/services/catalogue-visual-qa?page=1&pageSize=6');
+    expect(html).toContain('aria-current="page"');
+    expect(html).toContain('aria-disabled="true"');
+    expect(html).toContain('disabled=""');
+  });
   it('renders the empty state for a page outside the scan', () => {
     const html = render('/services/catalogue-visual-qa?page=9&pageSize=12');
     expect(html).toContain('No fixtures on this page');
