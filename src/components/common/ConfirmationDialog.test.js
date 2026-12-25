@@ -93,6 +93,13 @@ describe('ConfirmationDialog - rendered output', () => {
     expect(html).not.toContain('disabled');
   });
 
+  it('uses explicit safety wording and a clear confirm label for destructive defaults', () => {
+    const html = render({ title: undefined, message: undefined, confirmLabel: undefined });
+    expect(html).toContain('Confirm destructive action');
+    expect(html).toContain('This action may permanently remove or change information.');
+    expect(html).toContain('Confirm and continue');
+    expect(html).toContain('Keep service');
+  });
   it('pending: locks cancel, close and confirm so the action cannot be sent twice', () => {
     const html = render({ isLoading: true });
     expect(html).toContain('aria-busy="true"');

@@ -16,10 +16,10 @@ import { AlertTriangle, AlertCircle, Info, X, Trash2, CheckCircle2, Loader2 } fr
  */
 const ConfirmationDialog = ({
   isOpen,
-  title = 'Confirm Action',
-  message = 'Are you sure you want to proceed with this action?',
+  title,
+  message,
   itemName = '',
-  confirmLabel = 'Confirm',
+  confirmLabel,
   cancelLabel = 'Cancel',
   variant = 'danger', // 'danger' | 'warning' | 'info'
   isLoading = false,
@@ -94,6 +94,11 @@ const ConfirmationDialog = ({
   };
 
   const currentStyles = getVariantStyles();
+  const dialogTitle = title || (variant === 'danger' ? 'Confirm destructive action' : 'Confirm action');
+  const dialogMessage = message || (variant === 'danger'
+    ? 'This action may permanently remove or change information. Review the details before continuing.'
+    : 'Review the details before continuing.');
+  const dialogConfirmLabel = confirmLabel || (variant === 'danger' ? 'Confirm and continue' : 'Confirm');
 
   return (
     <div
@@ -185,7 +190,7 @@ const ConfirmationDialog = ({
                 color: 'var(--text-primary)',
               }}
             >
-              {title}
+              {dialogTitle}
             </h3>
             <p
               id="confirmation-dialog-description"
@@ -196,7 +201,7 @@ const ConfirmationDialog = ({
                 lineHeight: '1.5',
               }}
             >
-              {message}
+              {dialogMessage}
             </p>
           </div>
         </div>
@@ -250,6 +255,7 @@ const ConfirmationDialog = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'flex-end',
+            flexWrap: 'wrap',
             gap: '0.75rem',
             borderTop: '1px solid var(--border-main)',
             paddingTop: '1.25rem',
@@ -263,7 +269,7 @@ const ConfirmationDialog = ({
             onClick={onCancel}
             disabled={isLoading}
             className="btn btn-secondary"
-            style={{ padding: '0.65rem 1.25rem', fontSize: '0.875rem', fontWeight: '600' }}
+            style={{ padding: '0.7rem 1.25rem', minHeight: '2.75rem', minWidth: '7rem', fontSize: '0.875rem', fontWeight: '650' }}
           >
             {cancelLabel}
           </button>
@@ -275,7 +281,9 @@ const ConfirmationDialog = ({
             disabled={isLoading}
             className="btn"
             style={{
-              padding: '0.65rem 1.35rem',
+              padding: '0.7rem 1.35rem',
+              minHeight: '2.75rem',
+              minWidth: '9rem',
               fontSize: '0.875rem',
               fontWeight: '700',
               background: currentStyles.buttonBg,
@@ -295,7 +303,7 @@ const ConfirmationDialog = ({
             ) : (
               <>
                 {variant === 'danger' && <Trash2 size={15} />}
-                <span>{confirmLabel}</span>
+                <span>{dialogConfirmLabel}</span>
               </>
             )}
           </button>
