@@ -1,17 +1,18 @@
 import { useMemo } from 'react';
+import './ServiceProcessTimeline.css';
 import { CheckCircle2, CircleDashed, Clock3, Info } from 'lucide-react';
 import { buildServiceProcessTimeline, getTimelineProgress } from '../../services/serviceProcessTimeline';
 
 const TimelineStage = ({ stage, index }) => {
   const complete = stage.status === 'documented';
   return (
-    <li style={{ display: 'grid', gridTemplateColumns: '2rem minmax(0, 1fr)', gap: '0.75rem', position: 'relative', paddingBottom: '1rem' }}>
-      <span aria-hidden="true" style={{ display: 'grid', placeItems: 'center', width: '2rem', height: '2rem', borderRadius: '50%', background: complete ? 'var(--accent-light)' : 'var(--bg-surface)', border: '1px solid var(--border-main)' }}>
+    <li className="service-timeline__item" style={{ display: 'grid', gridTemplateColumns: '2.5rem minmax(0, 1fr)', gap: '0.85rem', position: 'relative', paddingBottom: '1.25rem' }}>
+      <span className={`service-timeline__marker ${complete ? 'is-complete' : ''}`} aria-hidden="true" style={{ display: 'grid', placeItems: 'center', width: '2.25rem', height: '2.25rem', borderRadius: '50%', background: complete ? 'var(--accent-light)' : 'var(--bg-surface)', border: '1px solid var(--border-main)' }}>
         {complete ? <CheckCircle2 size={17} /> : <CircleDashed size={17} />}
       </span>
-      <div>
+      <div className="service-timeline__content" style={{ minWidth: 0 }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem' }}>
-          <h4 style={{ margin: 0, fontSize: '0.95rem' }}>{index + 1}. {stage.label}</h4>
+          <h4 style={{ margin: 0, fontSize: '0.98rem', lineHeight: 1.4, overflowWrap: 'anywhere' }}>{index + 1}. {stage.label}</h4>
           <span style={{ fontSize: '0.72rem', borderRadius: '99px', padding: '0.15rem 0.5rem', background: 'var(--glass-bg)', color: 'var(--text-secondary)' }}>
             {complete ? 'Recorded in guide' : 'Not recorded'}
           </span>

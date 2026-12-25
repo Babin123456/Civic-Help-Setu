@@ -1,0 +1,36 @@
+.service-timeline__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 1.1rem;
+  top: 2.45rem;
+  bottom: 0.1rem;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent-main), var(--border-main));
+  opacity: 0.55;
+}
+.service-timeline__marker {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 0 4px var(--bg-surface);
+}
+.service-timeline__marker.is-complete {
+  color: var(--accent-main);
+  border-color: var(--accent-main) !important;
+}
+.service-timeline__content ul {
+  display: grid;
+  gap: 0.45rem;
+  padding-left: 1.15rem;
+}
+.service-timeline__content li {
+  line-height: 1.5;
+}
+@media (max-width: 480px) {
+  .service-timeline__item {
+    grid-template-columns: 2.25rem minmax(0, 1fr) !important;
+    gap: 0.65rem !important;
+  }
+  .service-timeline__item:not(:last-child)::after {
+    left: 1rem;
+  }
+}
