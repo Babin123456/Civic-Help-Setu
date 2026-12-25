@@ -245,12 +245,16 @@ const BottleneckFeedbackPrompt = ({
 
               {/* Friction Severity Scale */}
               <div>
-                <label style={{ display: 'block', fontSize: '0.825rem', fontWeight: '600', marginBottom: '0.35rem' }}>
-                  Friction Level: {rating} / 5 (1 = Minor ambiguity, 5 = Completely blocked / halted progress)
+                <label htmlFor="bottleneck-friction-level" style={{ display: 'block', fontSize: '0.875rem', fontWeight: '700', marginBottom: '0.5rem' }}>
+                  Friction level <span style={{ color: 'var(--accent-main)' }}>{rating} / 5</span>
+                  <span style={{ display: 'block', marginTop: '0.2rem', fontSize: '0.78rem', fontWeight: 400, color: 'var(--text-secondary)' }}>Rate how much this step slowed or blocked your progress.</span>
                 </label>
                 <input
+                  id="bottleneck-friction-level"
                   type="range"
                   aria-label="Friction level"
+                  aria-valuetext={`${rating} out of 5`}
+                  aria-describedby="bottleneck-friction-scale-help"
                   disabled={busy}
                   min="1"
                   max="5"
@@ -262,10 +266,14 @@ const BottleneckFeedbackPrompt = ({
                 <div
                   style={{
                     display: 'flex',
+                    flexWrap: 'wrap',
                     justifyContent: 'space-between',
+                    gap: '0.35rem 0.75rem',
                     fontSize: '0.72rem',
+                    lineHeight: 1.45,
                     color: 'var(--text-tertiary)',
                   }}
+                  id="bottleneck-friction-scale-help"
                 >
                   <span>1: Minor typo / unclear word</span>
                   <span>3: Confusing requirement</span>
@@ -275,11 +283,13 @@ const BottleneckFeedbackPrompt = ({
 
               {/* Optional Text Notes with PII warning */}
               <div>
-                <label style={{ display: 'block', fontSize: '0.825rem', fontWeight: '600', marginBottom: '0.35rem' }}>
-                  Optional details (What specifically was missing or unclear?)
+                <label htmlFor="bottleneck-feedback-details" style={{ display: 'block', fontSize: '0.875rem', fontWeight: '700', marginBottom: '0.45rem' }}>
+                  Optional comment <span style={{ fontWeight: 400, color: 'var(--text-secondary)' }}>— what was missing or unclear?</span>
                 </label>
                 <textarea
-                  aria-label="Feedback details"
+                  id="bottleneck-feedback-details"
+                  aria-label="Optional feedback details"
+                  aria-describedby="bottleneck-feedback-details-hint"
                   maxLength={1500}
                   disabled={busy}
                   rows={3}
@@ -298,6 +308,9 @@ const BottleneckFeedbackPrompt = ({
                   }}
                 />
 
+                <p id="bottleneck-feedback-details-hint" style={{ margin: '0.35rem 0 0', fontSize: '0.75rem', lineHeight: 1.45, color: 'var(--text-tertiary)' }}>
+                  Optional: describe the issue without including personal identifiers. Maximum 1,500 characters.
+                </p>
                 {piiWarning && (
                   <div
                     style={{
