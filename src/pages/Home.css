@@ -323,3 +323,58 @@
 .home-faq-disclaimer svg{flex:0 0 auto;color:var(--accent-main)}
 @media(max-width:720px){.home-faq-list{grid-template-columns:minmax(0,1fr);gap:.65rem}.home-faq-item__question{min-height:3.9rem;padding:1rem 3rem 1rem 1rem;font-size:.93rem}}
 @media(prefers-reduced-motion:reduce){.home-faq-item,.home-faq-item__question::after{transition:none}.home-faq-item:hover{transform:none}}
+
+/* Home hero hierarchy and primary-action rhythm. */
+.home-hero-section {
+  padding-top: clamp(4.5rem, 8vw, 7rem) !important;
+  padding-bottom: clamp(3.5rem, 6vw, 5.5rem) !important;
+}
+
+.home-hero-title {
+  max-width: 15ch;
+  margin: 0 auto 1.1rem;
+  font-size: clamp(2.2rem, 6vw, 4.5rem) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.035em !important;
+  text-wrap: balance;
+}
+
+.home-hero-subtitle {
+  max-width: 62ch !important;
+  margin: 0 auto 1.75rem !important;
+  font-size: clamp(1rem, 2.2vw, 1.2rem) !important;
+  line-height: 1.7 !important;
+  text-wrap: pretty;
+}
+
+.home-hero-section .home-emergency-slot {
+  margin-bottom: 1rem;
+}
+
+.home-hero-section .home-emergency-action {
+  width: min(100%, 28rem);
+  min-height: 3.25rem;
+  justify-content: center;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .home-hero-section {
+    padding-top: 4rem !important;
+    padding-bottom: 3rem !important;
+  }
+
+  .home-hero-title {
+    max-width: 13ch;
+    font-size: clamp(2rem, 10vw, 2.8rem) !important;
+  }
+
+  .home-hero-subtitle {
+    margin-bottom: 1.4rem !important;
+    font-size: 1rem !important;
+  }
+
+  .home-hero-section .home-emergency-slot {
+    margin-bottom: 0.85rem;
+  }
+}

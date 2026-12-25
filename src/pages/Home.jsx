@@ -71,7 +71,7 @@ const Home = () => {
       <div className="glow-blob" style={{ width: '600px', height: '600px', bottom: '10%', left: '-10%', background: 'var(--grad-end)' }}></div>
 
       {/* Hero Section */}
-      <section className="section" style={{ paddingTop: 'clamp(5rem, 8vw, 8rem)', paddingBottom: 'clamp(4rem, 6vw, 6rem)' }}>
+      <section className="section home-hero-section" style={{ paddingTop: 'clamp(5rem, 8vw, 8rem)', paddingBottom: 'clamp(4rem, 6vw, 6rem)' }}>
         <div className="container" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', maxWidth: '900px', padding: '0 1rem' }}>
           
           {/* Badge */}
@@ -96,7 +96,7 @@ const Home = () => {
           
           {/* Main Accessible Hero Heading */}
           <h1 
-            className="animate-fade-in delay-100" 
+            className="animate-fade-in delay-100 home-hero-title" 
             style={{ 
               fontSize: 'clamp(2.25rem, 5.5vw, 4.25rem)', 
               lineHeight: '1.15', 
@@ -154,7 +154,7 @@ const Home = () => {
           
           {/* Hero Subtitle */}
           <p 
-            className="animate-fade-in delay-200" 
+            className="animate-fade-in delay-200 home-hero-subtitle" 
             style={{ 
               fontSize: 'clamp(1rem, 2.5vw, 1.25rem)', 
               color: 'var(--text-secondary)', 
