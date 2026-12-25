@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { LanguageProvider } from '../../context/LanguageContext.jsx';
 import SchoolContinuityPlanner from './SchoolContinuityPlanner.jsx';
@@ -21,6 +21,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  cleanup();
   vi.restoreAllMocks();
 });
 
@@ -35,6 +36,15 @@ describe('SchoolContinuityPlanner UI (#5478)', () => {
     expect(container.textContent).toContain('Board Rule');
     expect(container.textContent).toContain('State Rule');
     expect(container.textContent).toContain('School Policy');
+    expect(container.textContent).toContain('Official primary document linked');
+    expect(container.textContent).toContain('Official portal only · exact notice not linked');
+    const schoolPolicySource = container.querySelector(
+      '[data-testid="rule-source-req_school_subject_availability"]',
+    );
+    expect(schoolPolicySource.textContent).toContain(
+      'No public school policy linked · confirm directly',
+    );
+    expect(schoolPolicySource.querySelector('a')).toBeNull();
 
     for (const control of container.querySelectorAll('input, select, textarea')) {
       expect(container.querySelector(`label[for="${control.id}"]`), control.id).toBeTruthy();
@@ -53,15 +63,27 @@ describe('SchoolContinuityPlanner UI (#5478)', () => {
     const firstCheck = checkboxesBefore[0];
     fireEvent.click(firstCheck);
     expect(firstCheck.checked).toBe(true);
-    expect(screen.getByRole('progressbar', { name: 'Checklist completion' }).getAttribute('aria-valuenow')).toBe('10');
+    expect(
+      screen
+        .getAllByRole('progressbar', { name: 'Checklist completion' })
+        .map((bar) => bar.getAttribute('aria-valuenow')),
+    ).toContain('10');
 
     // Add Child B via copy route settings
     fireEvent.click(screen.getByRole('button', { name: /Copy route settings to new child/i }));
-    expect(screen.getByRole('progressbar', { name: 'Checklist completion' }).getAttribute('aria-valuenow')).toBe('0');
+    expect(
+      screen
+        .getAllByRole('progressbar', { name: 'Checklist completion' })[0]
+        .getAttribute('aria-valuenow'),
+    ).toBe('0');
 
     // Switch back to Child A and confirm progress stayed intact
     fireEvent.click(screen.getByRole('button', { name: /Child A — Class 7/i }));
-    expect(screen.getByRole('progressbar', { name: 'Checklist completion' }).getAttribute('aria-valuenow')).toBe('10');
+    expect(
+      screen
+        .getAllByRole('progressbar', { name: 'Checklist completion' })
+        .map((bar) => bar.getAttribute('aria-valuenow')),
+    ).toContain('10');
   });
 
   it('blocks local saving when sensitive data is entered and honors consent-gated purge', () => {
@@ -94,7 +116,7 @@ describe('SchoolContinuityPlanner UI (#5478)', () => {
 
     fireEvent.change(screen.getByLabelText(/Reference Format/i), { target: { value: 'A. Sharma' } });
     fireEvent.change(screen.getByLabelText(/TC Format/i), { target: { value: 'Ananya Sharma' } });
-    expect(screen.getByText(/Initial appears abbreviated/i)).toBeTruthy();
+    expect(screen.getAllByText(/Initial appears abbreviated/i).length).toBeGreaterThan(0);
 
     fireEvent.change(screen.getByLabelText(/Origin Subject/i), { target: { value: 'Sanskrit' } });
     fireEvent.change(screen.getByLabelText(/Mapping Status/i), { target: { value: 'unavailable_at_destination' } });

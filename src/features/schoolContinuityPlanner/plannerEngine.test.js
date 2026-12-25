@@ -4,6 +4,7 @@ import {
   CHECKLIST_TEMPLATES,
   DOCUMENT_TEMPLATES,
   REQUIREMENT_RULES,
+  REQUIREMENT_SOURCE_STATUS,
   RULE_LAYER_ORDER,
 } from './data.js';
 import {
@@ -41,10 +42,20 @@ function createMemoryStorage() {
 }
 
 describe('schoolContinuityPlanner engine (#5478)', () => {
-  it('tags every rule, document, and checklist item with a valid rule layer and HTTPS source', () => {
+  it('tags every rule with a valid layer and explicit source-review state', () => {
     for (const rule of REQUIREMENT_RULES) {
       expect(RULE_LAYER_ORDER).toContain(rule.ruleLayer);
-      expect(rule.officialSourceUrl.startsWith('https://')).toBe(true);
+      expect(Object.values(REQUIREMENT_SOURCE_STATUS)).toContain(rule.sourceReview.status);
+      expect(rule.sourceReview.title).toBeTruthy();
+      expect(rule.sourceReview.authority).toBeTruthy();
+      expect(rule.sourceReview.jurisdiction).toBeTruthy();
+      if (rule.sourceReview.url) {
+        expect(rule.sourceReview.url.startsWith('https://')).toBe(true);
+        expect(rule.officialSourceUrl).toBe(rule.sourceReview.url);
+      } else {
+        expect(rule.sourceReview.status).toBe(REQUIREMENT_SOURCE_STATUS.INSTITUTION_CONFIRMATION);
+        expect(rule.requiresDirectConfirmation).toBe(true);
+      }
     }
     for (const doc of DOCUMENT_TEMPLATES) {
       expect(RULE_LAYER_ORDER).toContain(doc.ruleLayer);
@@ -53,6 +64,31 @@ describe('schoolContinuityPlanner engine (#5478)', () => {
     for (const item of CHECKLIST_TEMPLATES) {
       expect(RULE_LAYER_ORDER).toContain(item.ruleLayer);
     }
+  });
+
+  it('dates primary sources, corrects the RTE section citation, and exposes source gaps in print', () => {
+    const rteProtection = REQUIREMENT_RULES.find((rule) => rule.id === 'req_rte_tc_protection');
+    const rteIssuance = REQUIREMENT_RULES.find((rule) => rule.id === 'req_origin_tc_issuance');
+    const schoolPolicy = REQUIREMENT_RULES.find((rule) => rule.id === 'req_school_admission_policy');
+
+    expect(rteProtection.sourceReview.status).toBe(REQUIREMENT_SOURCE_STATUS.PRIMARY_DOCUMENT);
+    expect(rteProtection.sourceReview.publicationDate).toBe('2009-08-26');
+    expect(rteProtection.sourceReview.effectiveDate).toBe('2010-04-01');
+    expect(rteProtection.sourceReview.lastVerifiedDate).toBe('2026-12-25');
+    expect(rteIssuance.summary).toContain('RTE Section 5(3)');
+    expect(rteIssuance.summary).not.toContain('Section 5(2)');
+
+    expect(schoolPolicy.sourceReview.status).toBe(
+      REQUIREMENT_SOURCE_STATUS.INSTITUTION_CONFIRMATION,
+    );
+    expect(schoolPolicy.officialSourceUrl).toBeNull();
+
+    const profile = createChildProfile({ originBoard: 'cbse', destBoard: 'state_board' });
+    const printable = buildPrintableChecklist(profile, evaluateContinuityPlan(profile), '2026-12-25');
+    expect(printable).toContain('APPLICABLE REQUIREMENT SOURCES & REVIEW STATUS');
+    expect(printable).toContain('Official primary document linked');
+    expect(printable).toContain('No public institution policy linked; confirm directly');
+    expect(printable).toContain(rteProtection.sourceReview.url);
   });
 
   it('filters requirement comparison cleanly by rule layer (board vs state vs school)', () => {

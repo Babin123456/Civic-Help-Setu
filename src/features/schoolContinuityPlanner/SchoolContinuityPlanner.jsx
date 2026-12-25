@@ -633,7 +633,9 @@ export default function SchoolContinuityPlanner() {
 
         <div className="scp-rule-list">
           {evaluation.comparison.rules.map((rule) => {
-            const href = safeHttpUrl(rule.officialSourceUrl);
+            const sourceReview = rule.sourceReview;
+            const href = safeHttpUrl(sourceReview?.url || rule.officialSourceUrl);
+            const sourceStatusKey = `source.status.${sourceReview?.status || 'official_portal_reference'}`;
             return (
               <article key={rule.id} className="scp-rule-item">
                 <div className="scp-rule-header">
@@ -651,6 +653,31 @@ export default function SchoolContinuityPlanner() {
                 <p style={{ margin: '0.2rem 0 0.45rem', lineHeight: 1.5 }}>{rule.summary}</p>
                 <div className="scp-rule-meta">
                   <span>Authority: {rule.authority}</span>
+                </div>
+                <div
+                  className="scp-rule-provenance"
+                  data-testid={`rule-source-${rule.id}`}
+                >
+                  <span className={`scp-source-status scp-source-status-${sourceReview?.status || 'unknown'}`}>
+                    {tr(sourceStatusKey)}
+                  </span>
+                  {sourceReview?.title && <p><strong>{sourceReview.title}</strong></p>}
+                  {sourceReview?.authority && (
+                    <p><strong>Source issuer:</strong> {sourceReview.authority}</p>
+                  )}
+                  {sourceReview?.jurisdiction && (
+                    <p><strong>{tr('source.scope')}:</strong> {sourceReview.jurisdiction}</p>
+                  )}
+                  {sourceReview?.publicationDate && (
+                    <p><strong>{tr('source.published')}:</strong> {sourceReview.publicationDate}</p>
+                  )}
+                  {sourceReview?.effectiveDate && (
+                    <p><strong>{tr('source.effective')}:</strong> {sourceReview.effectiveDate}</p>
+                  )}
+                  {sourceReview?.lastVerifiedDate && (
+                    <p><strong>{tr('source.checked')}:</strong> {sourceReview.lastVerifiedDate}</p>
+                  )}
+                  {sourceReview?.note && <p>{sourceReview.note}</p>}
                   {href && (
                     <a
                       className="scp-inline-link"
@@ -658,7 +685,7 @@ export default function SchoolContinuityPlanner() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <span>Official source</span>
+                      <span>{tr('source.open')}</span>
                       <ExternalLink size={13} aria-hidden="true" />
                     </a>
                   )}

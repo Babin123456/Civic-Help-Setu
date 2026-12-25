@@ -301,6 +301,34 @@
   margin-top: 0.5rem;
 }
 
+.scp-rule-provenance {
+  margin-top: 0.65rem;
+  padding: 0.7rem;
+  border: 1px solid var(--border-main, rgba(148, 163, 184, 0.35));
+  border-radius: 0.65rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary, #64748b);
+}
+
+.scp-rule-provenance p {
+  margin: 0.35rem 0;
+}
+
+.scp-source-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--text-main, #1e293b);
+  font-weight: 700;
+}
+
+.scp-source-status-institution_confirmation_required {
+  background: rgba(245, 158, 11, 0.14);
+}
+
 .scp-table-wrap {
   width: 100%;
   overflow-x: auto;

@@ -813,6 +813,25 @@ export function buildPrintableChecklist(profile, evaluation, generatedDate = new
       ? conflicts.map((c) => `- [${c.severity.toUpperCase()} | ${RULE_LAYERS[c.ruleLayer].shortLabel}] ${c.message}`)
       : ['- No missing or conflicting records flagged in current draft.']),
     '',
+    'APPLICABLE REQUIREMENT SOURCES & REVIEW STATUS',
+    ...(comparison.rules.length
+      ? comparison.rules.map((rule) => {
+          const source = rule.sourceReview || {};
+          const statusLabel = {
+            primary_document: 'Official primary document linked',
+            official_guidance: 'Official guidance linked',
+            official_portal_reference: 'Official portal only; exact notice not linked',
+            institution_confirmation_required: 'No public institution policy linked; confirm directly',
+          }[source.status] || 'Source status unavailable';
+          const dates = [
+            source.publicationDate ? `Published/enacted ${source.publicationDate}` : null,
+            source.effectiveDate ? `Effective ${source.effectiveDate}` : null,
+            source.lastVerifiedDate ? `Source page checked ${source.lastVerifiedDate}` : null,
+          ].filter(Boolean).join('; ');
+          return `- ${rule.title} [${statusLabel}] · ${source.authority || rule.authority} · ${source.jurisdiction || 'Jurisdiction not specified'}${dates ? ` · ${dates}` : ''} · ${source.url || rule.officialSourceUrl || 'No public source linked'}${source.note ? ` · ${source.note}` : ''}`;
+        })
+      : ['- No applicable source records are available for this selection; confirm with the receiving authority.']),
+    '',
     'SUBJECT MAPPING',
     ...(profile.subjectMappings.length
       ? profile.subjectMappings.map(
