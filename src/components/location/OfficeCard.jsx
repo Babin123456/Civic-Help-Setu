@@ -116,6 +116,7 @@ const OfficeCard = ({
 
         {/* Office Title */}
         <h3
+          className="office-result-card__heading"
           style={{
             fontSize: '1.25rem',
             fontWeight: '800',
@@ -129,6 +130,7 @@ const OfficeCard = ({
 
         {/* Full Address */}
         <p
+          className="office-result-card__address"
           style={{
             fontSize: '0.875rem',
             color: 'var(--text-secondary)',
@@ -140,7 +142,7 @@ const OfficeCard = ({
           }}
         >
           <MapPin size={16} color="var(--accent-main)" style={{ flexShrink: 0, marginTop: '0.2rem' }} />
-          <span>
+          <span className="office-result-card__address-text">
             {office.address}
             {office.landmark && <span style={{ color: 'var(--text-tertiary)' }}> ({office.landmark})</span>}
             , {office.city}, {office.state} - {office.pincode}
@@ -152,6 +154,7 @@ const OfficeCard = ({
 
         {/* Metadata Details Grid */}
         <div
+          className="office-result-card__metadata"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
@@ -163,7 +166,7 @@ const OfficeCard = ({
             marginBottom: '0.75rem',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--text-secondary)' }}>
+          <div className="office-result-card__metadata-item" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--text-secondary)' }}>
             <Clock size={14} color="var(--accent-main)" />
             <span>{office.officeHours?.hours} ({office.officeHours?.days})</span>
           </div>

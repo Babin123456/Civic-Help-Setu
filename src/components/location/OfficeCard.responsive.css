@@ -153,3 +153,10 @@
     animation: none;
   }
 }
+
+.office-result-card__distance { display: inline-flex; align-items: center; gap: .3rem; min-height: 1.9rem; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.office-result-card__address-text { line-height: 1.55; }
+@media (max-width: 600px) {
+  .office-result-card__distance { justify-content: flex-start; }
+  .office-result-card__address { margin-bottom: .85rem; }
+}
