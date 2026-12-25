@@ -1,0 +1,15 @@
+.nav-header-actions { min-width: 0; gap: clamp(.35rem, .8vw, .7rem) !important; }
+.nav-header-actions .desktop-nav-items { min-width: 0; gap: clamp(.3rem, .65vw, .55rem) !important; flex-wrap: nowrap; }
+.nav-header-actions button,
+.nav-header-actions a { flex: 0 0 auto; white-space: nowrap; }
+.nav-header-actions button:focus-visible,
+.nav-header-actions a:focus-visible { outline: 3px solid var(--accent-main); outline-offset: 2px; }
+@media (min-width: 900px) and (max-width: 1180px) {
+  .nav-container { gap: .65rem !important; }
+  .nav-brand { gap: .5rem !important; }
+  .nav-header-actions { gap: .35rem !important; }
+  .nav-header-actions .desktop-nav-items { gap: .25rem !important; }
+}
+@media (max-width: 899px) {
+  .nav-header-actions { gap: .4rem !important; }
+}

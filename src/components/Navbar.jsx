@@ -71,6 +71,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useNetwork } from '../context/NetworkContext';
 import { logDiagnostic } from '../utils/diagnostics';
+import './Navbar.responsive.css';
 
 import LanguageSwitcher from './LanguageSwitcher';
 import NavCurrentState from './navigation/NavCurrentState';
@@ -907,6 +908,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         </Link>
 
         <div
+          className="nav-header-actions"
           style={{
             display: 'flex',
             alignItems: 'center',
