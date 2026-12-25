@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { FileWarning } from 'lucide-react';
 import ComparisonSourceLink from './ComparisonSourceLink';
 import { buildComparisonRows } from '../../services/officeComparisonService';
+import './ComparisonTable.responsive.css';
 
 /**
  * Semantic comparison table (#824).
@@ -62,6 +63,7 @@ const ComparisonTable = ({ records = [], service = null, onReportOutdated }) => 
               {row.cells.map((cell, index) => (
                 <td
                   key={`${row.key}-${records[index].id}`}
+                  data-label={records[index].name}
                   className={cell.isUnknown ? 'is-unknown' : ''}
                   data-tone={cell.tone || undefined}
                 >
@@ -75,7 +77,7 @@ const ComparisonTable = ({ records = [], service = null, onReportOutdated }) => 
           <tr>
             <th scope="row">Actions</th>
             {records.map((record) => (
-              <td key={`actions-${record.id}`}>
+              <td key={`actions-${record.id}`} data-label={record.name}>
                 <Link className="comparison-table__action" to={recordHref(record.id)}>
                   Open record
                 </Link>

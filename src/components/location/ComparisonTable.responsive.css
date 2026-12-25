@@ -1,0 +1,16 @@
+@media (max-width: 640px) {
+  .comparison-table-wrap { overflow: visible; min-width: 0; }
+  .comparison-table-hint { padding: .65rem .75rem; border-inline-start: 3px solid var(--accent-main); background: var(--glass-bg); border-radius: .35rem; line-height: 1.5; }
+  .comparison-table { display: block; width: 100%; border: 0; }
+  .comparison-table thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .comparison-table tbody { display: grid; gap: .85rem; }
+  .comparison-table tbody tr { display: grid; min-width: 0; padding: .8rem; border: 1px solid var(--border-main); border-radius: .75rem; background: var(--bg-surface, var(--glass-bg)); }
+  .comparison-table tbody th[scope="row"] { padding: 0 0 .65rem; border: 0; font-size: .95rem; text-align: left; }
+  .comparison-table tbody td { display: grid; grid-template-columns: minmax(6.5rem, 38%) minmax(0, 1fr); gap: .55rem; min-width: 0; padding: .6rem 0; border: 0; border-top: 1px solid var(--border-light); overflow-wrap: anywhere; }
+  .comparison-table tbody td::before { content: attr(data-label); color: var(--text-secondary); font-size: .78rem; font-weight: 750; line-height: 1.4; }
+  .comparison-table__value, .comparison-table__detail { min-width: 0; overflow-wrap: anywhere; }
+  .comparison-table tbody td .comparison-table__action { justify-self: start; }
+}
+@media (max-width: 380px) {
+  .comparison-table tbody td { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+}
