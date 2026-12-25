@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { buildCategoryBreadcrumbs } from '../../services/categoryBreadcrumbService';
+import './CategoryBreadcrumbs.css';
 
 const normalizeBreadcrumbItem = (item, index, total) => {
   const label = String(item?.label || '').trim();
@@ -62,7 +63,7 @@ export default function CategoryBreadcrumbs({
     <nav
       aria-label={`Breadcrumb: ${breadcrumbLabel}`}
       aria-describedby="civic-breadcrumb-description"
-      className="mb-4 max-w-full"
+      className="mb-4 max-w-full civic-breadcrumbs"
       data-route-path={location.pathname}
       data-breadcrumb-depth={items.length}
     >
@@ -71,7 +72,7 @@ export default function CategoryBreadcrumbs({
       </p>
 
       <ol
-        className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm"
+        className="civic-breadcrumbs__list flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm"
         itemScope
         itemType="https://schema.org/BreadcrumbList"
       >
@@ -82,7 +83,7 @@ export default function CategoryBreadcrumbs({
           return (
             <li
               key={item.id}
-              className="flex min-w-0 max-w-full items-center gap-2"
+              className="civic-breadcrumbs__item flex min-w-0 max-w-full items-center gap-2"
               itemProp="itemListElement"
               itemScope
               itemType="https://schema.org/ListItem"
