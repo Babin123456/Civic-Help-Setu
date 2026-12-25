@@ -99,6 +99,22 @@ export default function OfflineEmergencyCardPublicView({
   return (
     <section aria-labelledby="offline-card-public-heading">
       <style>{`
+        
+        @media print {
+          @page { margin: 12mm; }
+          body { background: #fff !important; color: #111 !important; }
+          .offline-card-print-toolbar, .offline-card-install-feedback, button, input, select { display: none !important; }
+          #offline-card-public-heading { font-size: 18pt !important; line-height: 1.2 !important; }
+          #offline-card-public-heading + p { color: #333 !important; font-size: 9pt !important; }
+          .offline-card-language-filter, .offline-card-language-availability, .offline-card-language-note { display: none !important; }
+          .offline-card-contact, .offline-card-contact-card, [data-offline-card-contact] { break-inside: avoid; page-break-inside: avoid; }
+          section[aria-labelledby="offline-card-public-heading"] { width: 100% !important; max-width: none !important; }
+          * { box-shadow: none !important; text-shadow: none !important; }
+        }
+        @media (max-width:640px) {
+          .offline-card-print-toolbar { align-items: stretch !important; }
+          .offline-card-print-toolbar > div { min-width: 0; }
+        }
         .offline-card-install-feedback{box-sizing:border-box;width:100%;overflow-wrap:anywhere;display:flex;align-items:flex-start;gap:.5rem}
         .offline-card-install-feedback p{margin:0;line-height:1.55}
         .offline-card-install-feedback strong{font-weight:800}
