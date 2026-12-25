@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Shield, HardDrive, Globe, AlertTriangle, ChevronDown, ChevronUp } from 'lucide-react';
 import { RESIDENCY_TIER, ADAPTER_TYPE } from '../../services/gateway/gatewayTypes';
 
@@ -11,6 +11,7 @@ import { RESIDENCY_TIER, ADAPTER_TYPE } from '../../services/gateway/gatewayType
  */
 export default function ModelGatewayBadge({ meta }) {
   const [expanded, setExpanded] = useState(false);
+  const detailsId = useId();
 
   if (!meta) return null;
 
@@ -67,24 +68,35 @@ export default function ModelGatewayBadge({ meta }) {
         type="button"
         onClick={() => setExpanded(!expanded)}
         aria-expanded={expanded}
+        aria-controls={detailsId}
         style={{
-          display: 'inline-flex',
+          display: 'flex',
+          flexWrap: 'wrap',
           alignItems: 'center',
           gap: '0.45rem',
+          width: '100%',
+          maxWidth: '100%',
+          minWidth: 0,
+          boxSizing: 'border-box',
           padding: '0.35rem 0.65rem',
           borderRadius: '0.5rem',
           background: tierBg,
           border: `1px solid ${tierBorder}`,
-          color: tierColor,
+          color: 'var(--text-primary, #0f172a)',
           fontSize: '0.78rem',
           fontWeight: '600',
           cursor: 'pointer',
           textAlign: 'left',
+          lineHeight: 1.4,
         }}
       >
-        <TierIcon size={14} aria-hidden="true" />
-        <span>{tierLabel}</span>
-        <span style={{ opacity: 0.75, fontSize: '0.72rem', marginLeft: '0.2rem' }}>
+        <span style={{ display: 'inline-flex', flex: '0 0 auto', color: tierColor }}>
+          <TierIcon size={16} aria-hidden="true" />
+        </span>
+        <span style={{ flex: '1 1 12rem', minWidth: 0, overflowWrap: 'anywhere', fontWeight: 700 }}>
+          {tierLabel}
+        </span>
+        <span style={{ flex: '0 0 auto', opacity: 0.85, fontSize: '0.72rem', marginLeft: 'auto', whiteSpace: 'nowrap' }}>
           ({latencyMs}ms)
         </span>
         {expanded ? <ChevronUp size={12} aria-hidden="true" /> : <ChevronDown size={12} aria-hidden="true" />}
@@ -92,8 +104,9 @@ export default function ModelGatewayBadge({ meta }) {
 
       {expanded && (
         <div
+          id={detailsId}
           style={{
-            padding: '0.65rem 0.85rem',
+            padding: '0.75rem 0.9rem',
             borderRadius: '0.5rem',
             background: 'var(--bg-card, #1e293b)',
             border: '1px solid var(--border-light, #334155)',

@@ -23,6 +23,9 @@ describe('ModelGatewayBadge (#1153)', () => {
     expect(html).toContain('45ms');
     expect(html).toContain('role="status"');
     expect(html).toContain('aria-label="Model Gateway Residency: Local In-Browser (Zero Data Egress)"');
+    expect(html).toContain('aria-controls=');
+    expect(html).toContain('overflow-wrap:anywhere');
+    expect(html).toContain('var(--text-primary, #0f172a)');
   });
 
   it('renders sovereign domestic region badge', () => {
