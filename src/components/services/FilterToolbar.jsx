@@ -43,8 +43,10 @@ const FilterToolbar = ({
   hasActiveFilters,
 }) => {
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [activeSuggestion, setActiveSuggestion] = useState(-1);
   const [voicePanelOpen, setVoicePanelOpen] = useState(false);
+
   const suggestionListId = 'service-search-suggestions';
   const voice = useVoiceSearch();
 
@@ -427,6 +429,21 @@ const FilterToolbar = ({
         }}
       />
 
+      <div className={`service-filter-drawer${mobileFiltersOpen ? ' is-open' : ''}`}>
+        <button
+          type="button"
+          className="service-filter-drawer__toggle"
+          aria-expanded={mobileFiltersOpen}
+          aria-controls="service-filter-drawer-content"
+          onClick={() => setMobileFiltersOpen((open) => !open)}
+        >
+          <span>Filter services</span>
+          <span className="service-filter-drawer__count">
+            {Math.max(activeFilterCount - (searchQuery ? 1 : 0), 0)} active
+          </span>
+          <span className="service-filter-drawer__action">{mobileFiltersOpen ? 'Hide filters' : 'Show filters'}</span>
+        </button>
+        <div id="service-filter-drawer-content" className="service-filter-drawer__content">
       {/* Middle Filter Group: Department & Geographic Jurisdiction */}
       <div
         className="filter-group-row"
@@ -618,6 +635,12 @@ const FilterToolbar = ({
               Records without a review date are listed last.
             </span>
           )}
+        </div>
+      </div>
+        </div>
+        <div className="service-filter-drawer__footer">
+          <button type="button" className="service-filter-drawer__reset" onClick={() => { onResetFilters?.(); setMobileFiltersOpen(false); }}>Reset filters</button>
+          <button type="button" className="btn btn-primary" onClick={() => setMobileFiltersOpen(false)}>Apply filters</button>
         </div>
       </div>
     </div>

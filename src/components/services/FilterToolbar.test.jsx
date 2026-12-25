@@ -199,4 +199,19 @@ describe('FilterToolbar grouping and header (#566)', () => {
     expect(html).toContain('Updating results…');
   });
 
+
+  it('provides a labelled, keyboard-operable mobile filter drawer control', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter>
+        <FilterToolbar {...defaultProps} selectedDepartment="Revenue" />
+      </MemoryRouter>
+    );
+
+    expect(html).toContain('class="service-filter-drawer');
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).toContain('aria-controls="service-filter-drawer-content"');
+    expect(html).toContain('Filter services');
+    expect(html).toContain('1 active');
+    expect(html).toContain('id="service-filter-drawer-content"');
+  });
 });
