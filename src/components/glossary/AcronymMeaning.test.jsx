@@ -22,6 +22,9 @@ describe('AcronymMeaning', () => {
     expect(html).toContain('Example');
     expect(html).toContain('A bank letter');
     expect(html).toContain('Related terms:');
+    expect(html).toContain('aria-label="Plain-language definition"');
+    expect(html).toContain('aria-label="Examples"');
+    expect(html).toContain('border-inline-start:3px solid var(--accent-main)');
   });
 
   it('does not invent missing examples or meanings', () => {
