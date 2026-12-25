@@ -72,8 +72,10 @@ const ToastItem = ({ toast, onDismiss }) => {
         background: 'var(--bg-surface)',
         border: `1px solid ${config.borderColor}`,
         boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1)',
-        minWidth: '280px',
-        maxWidth: '380px',
+        width: 'min(380px, calc(100vw - 2rem))',
+        minWidth: 0,
+        maxWidth: 'calc(100vw - 2rem)',
+        boxSizing: 'border-box',
         overflow: 'hidden',
         animation: 'slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1)'
       }}
@@ -91,14 +93,14 @@ const ToastItem = ({ toast, onDismiss }) => {
           flexShrink: 0
         }}
       >
-        <IconComponent size={18} />
+        <IconComponent size={18} aria-hidden="true" />
       </div>
 
       <div style={{ flex: 1, minWidth: 0, paddingRight: '0.5rem' }}>
         <p style={{ margin: 0, fontSize: '0.85rem', fontWeight: '700', color: 'var(--text-primary)' }}>
           {toast.title || config.defaultTitle}
         </p>
-        <p style={{ margin: '0.2rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: '1.4' }}>
+        <p style={{ margin: '0.2rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: '1.5', overflowWrap: 'anywhere' }}>
           {toast.message}
         </p>
       </div>
@@ -110,7 +112,10 @@ const ToastItem = ({ toast, onDismiss }) => {
         style={{
           background: 'none',
           border: 'none',
-          padding: '0.25rem',
+          padding: '0.4rem',
+          minWidth: '2rem',
+          minHeight: '2rem',
+          flexShrink: 0,
           cursor: 'pointer',
           color: 'var(--text-muted)',
           display: 'flex',
@@ -120,7 +125,7 @@ const ToastItem = ({ toast, onDismiss }) => {
           transition: 'color 0.2s'
         }}
       >
-        <X size={15} />
+        <X size={16} aria-hidden="true" />
       </button>
 
       {/* Progress bar */}
