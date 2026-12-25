@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   FileText,
   Grid,
@@ -31,6 +31,11 @@ export default function EligibilityTabsAndContext({
 }) {
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [pendingTab, setPendingTab] = useState(null);
+  const activeTabRef = useRef(null);
+
+  useEffect(() => {
+    activeTabRef.current?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  }, [activeTab]);
 
   const activeApplicant = applicants.find((a) => a.id === activeApplicantId) || applicants[0];
 
@@ -105,6 +110,7 @@ export default function EligibilityTabsAndContext({
           return (
             <button
               key={tab.id}
+              ref={isActive ? activeTabRef : null}
               role="tab"
               id={`tab-${tab.id}`}
               aria-selected={isActive}
