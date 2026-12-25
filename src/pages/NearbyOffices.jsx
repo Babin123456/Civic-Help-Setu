@@ -29,6 +29,7 @@ import { filterOfficesByAccessibilityAndLanguage } from '../services/accessibili
 import { getServiceById } from '../services/serviceCatalog';
 import LocationPermissionPanel, { LOCATION_REQUEST_BUTTON_ID } from '../components/location/LocationPermissionPanel';
 import NearbyOfficesEmptyState from '../components/location/NearbyOfficesEmptyState';
+import './NearbyOffices.responsive.css';
 import CentreCorrectionWorkflow from '../components/location/CentreCorrectionWorkflow';
 import {
   LOCATION_STATUS,

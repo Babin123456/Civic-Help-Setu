@@ -1,0 +1,8 @@
+.nearby-offices-view-switcher { max-width: 100%; }
+.nearby-offices-view-switcher button { min-height: 2.75rem; }
+.nearby-offices-view-switcher button:focus-visible { outline: 3px solid var(--accent-main); outline-offset: 2px; z-index: 1; }
+@media (max-width: 520px) {
+  .nearby-offices-view-switcher { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .nearby-offices-view-switcher button { min-width: 0; justify-content: center; padding-inline: .4rem !important; font-size: .76rem !important; }
+  .nearby-offices-view-switcher button span { white-space: normal; text-align: center; }
+}

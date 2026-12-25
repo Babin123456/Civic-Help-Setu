@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { formatDistance } from '../../services/locationService';
 import { safeHttpUrl } from '../../utils/safeContent';
+import './InteractiveOfficeMap.responsive.css';
 
 // Geographic bounding box for coordinate to SVG projection (India Region)
 const MAP_BOUNDS = {
@@ -102,7 +103,7 @@ const InteractiveOfficeMap = ({
 
   return (
     <div
-      className="glass-panel"
+      className="glass-panel nearby-office-map"
       style={{
         position: 'relative',
         borderRadius: '1rem',
@@ -114,6 +115,7 @@ const InteractiveOfficeMap = ({
     >
       {/* Map Header Toolbar */}
       <div
+        className="nearby-office-map__header"
         style={{
           display: 'flex',
           justifyContent: 'space-between',
@@ -123,7 +125,7 @@ const InteractiveOfficeMap = ({
           background: 'var(--map-bar-bg)',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+        <div className="nearby-office-map__title" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
           <Layers size={18} color="var(--accent-main)" />
           <span style={{ fontWeight: '700', fontSize: '0.95rem', color: 'var(--text-primary)' }}>
             Civic Centers Geographic Map
@@ -143,7 +145,7 @@ const InteractiveOfficeMap = ({
         </div>
 
         {/* Zoom & Reset Controls */}
-        <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
+        <div className="nearby-office-map__controls" style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
           <button
             type="button"
             onClick={() => setZoomLevel((z) => Math.min(1.8, z + 0.2))}

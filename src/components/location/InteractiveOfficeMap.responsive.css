@@ -1,0 +1,11 @@
+.nearby-office-map { min-width: 0; }
+.nearby-office-map__header { min-width: 0; flex-wrap: wrap; gap: .75rem; }
+.nearby-office-map__title { min-width: 0; flex-wrap: wrap; overflow-wrap: anywhere; }
+.nearby-office-map__controls { flex-wrap: wrap; justify-content: flex-end; }
+.nearby-office-map__controls button { min-width: 2.75rem; min-height: 2.75rem; }
+.nearby-office-map__controls button:focus-visible { outline: 3px solid var(--accent-main); outline-offset: 2px; }
+@media (max-width: 520px) {
+  .nearby-office-map__header { align-items: flex-start !important; padding: .75rem !important; }
+  .nearby-office-map__title { flex: 1 1 100%; font-size: .85rem; }
+  .nearby-office-map__controls { justify-content: flex-start; width: 100%; }
+}
