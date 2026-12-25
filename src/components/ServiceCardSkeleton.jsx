@@ -1,6 +1,6 @@
 // Placeholder shaped like ServiceCard so the grid does not jump when real cards arrive.
 export const ServiceCardSkeleton = () => (
-  <div className="card skeleton-card" aria-hidden="true">
+  <div className="card skeleton-card" aria-hidden="true" style={{ minWidth: 0, minHeight: '15rem', display: 'flex', flexDirection: 'column', justifyContent: 'flex-start' }}>
     <div className="skeleton-row" style={{ marginBottom: '1.25rem' }}>
       <span className="skeleton skeleton-pill" style={{ width: '5rem' }} />
       <span className="skeleton skeleton-pill" style={{ width: '3.5rem' }} />
@@ -22,8 +22,11 @@ export const ServiceCardSkeletonGrid = ({ count = 6, label = 'Loading services' 
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-        gap: '1.75rem',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))',
+        alignItems: 'stretch',
+        gap: 'clamp(1rem, 2vw, 1.5rem)',
+        width: '100%',
+        minWidth: 0,
       }}
     >
       {Array.from({ length: count }, (_, i) => (
