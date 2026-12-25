@@ -1,0 +1,14 @@
+.site-footer__navigation { min-width: 0; }
+.site-footer__navigation > div { min-width: 0; }
+.site-footer__navigation ul { min-width: 0; }
+.site-footer__navigation li { min-width: 0; line-height: 1.55; }
+.site-footer__navigation a { display: inline-flex; align-items: flex-start; max-width: 100%; overflow-wrap: anywhere; text-underline-offset: .18em; }
+.site-footer__navigation a:hover { text-decoration: underline; }
+.site-footer__navigation a:focus-visible { outline: 2px solid var(--accent-main); outline-offset: 3px; border-radius: .2rem; }
+@media (max-width: 640px) {
+  .site-footer__navigation { grid-template-columns: minmax(0, 1fr) !important; row-gap: 1.5rem !important; }
+  .site-footer__navigation ul { gap: .65rem !important; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .site-footer__navigation { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}

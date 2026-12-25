@@ -5,6 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { can } from '../services/accessControl';
 import PrivacyInfoLink from './PrivacyInfoLink';
+import './Footer.responsive.css';
 
 const focusRingStyle = {
   outline: '2px solid var(--text-primary)',
@@ -108,6 +109,7 @@ const Footer = () => {
         {/* ── Grouped link columns ── */}
         <nav
           aria-label="Footer navigation"
+          className="site-footer__navigation"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
