@@ -21,13 +21,13 @@ const QuickActionPanel = ({ actions = QUICK_ACTIONS, title = 'What would you lik
           const Icon = ICONS[action.id] || ArrowRight;
           return (
             <li key={action.id}>
-              <Link to={action.to} className="quick-action">
+              <Link to={action.to} className="quick-action" aria-label={action.label + ': ' + action.hint} style={{ display: 'flex', alignItems: 'center', gap: '1rem', minWidth: 0, minHeight: '6.25rem', padding: '1rem 1.1rem', borderRadius: '0.85rem', textDecoration: 'none' }}>
                 <span className="quick-action__icon" aria-hidden="true"><Icon size={22} /></span>
-                <span className="quick-action__text">
-                  <span className="quick-action__label">{action.label}</span>
-                  <span className="quick-action__hint">{action.hint}</span>
+                <span className="quick-action__text" style={{ display: 'flex', flexDirection: 'column', flex: '1 1 auto', minWidth: 0, gap: '0.3rem' }}>
+                  <span className="quick-action__label" style={{ fontWeight: 750, lineHeight: 1.3, overflowWrap: 'anywhere' }}>{action.label}</span>
+                  <span className="quick-action__hint" style={{ lineHeight: 1.5, overflowWrap: 'anywhere' }}>{action.hint}</span>
                 </span>
-                <ArrowRight size={18} className="quick-action__arrow" aria-hidden="true" />
+                <ArrowRight size={18} className="quick-action__arrow" aria-hidden="true" style={{ flex: '0 0 auto', marginLeft: 'auto' }} />
               </Link>
             </li>
           );
