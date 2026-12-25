@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { X } from 'lucide-react';
 import { useModalKeyboard } from '../../hooks/useModalKeyboard';
 
@@ -7,18 +8,20 @@ const AccessibleModal = ({
   title,
   subtitle,
   children,
+  footer,
   maxWidth = '560px',
-  ariaLabel
+  ariaLabel,
 }) => {
   const modalRef = useModalKeyboard(isOpen, onClose);
+  const titleId = useId();
 
   if (!isOpen) return null;
 
   return (
     <div
       role="presentation"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) {
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
           onClose();
         }
       }}
@@ -31,19 +34,23 @@ const AccessibleModal = ({
         alignItems: 'center',
         justifyContent: 'center',
         zIndex: 9998,
-        padding: '1rem',
-        animation: 'fadeIn 0.2s ease-out'
+        padding: 'max(0.75rem, env(safe-area-inset-top)) 0.75rem max(0.75rem, env(safe-area-inset-bottom))',
+        boxSizing: 'border-box',
+        animation: 'fadeIn 0.2s ease-out',
       }}
     >
       <div
         ref={modalRef}
         role="dialog"
         aria-modal="true"
-        aria-label={ariaLabel || title}
+        aria-labelledby={title ? titleId : undefined}
+        aria-label={!title ? ariaLabel : undefined}
         tabIndex={-1}
         style={{
           width: '100%',
+          minWidth: 0,
           maxWidth,
+          maxHeight: 'min(90vh, 48rem)',
           backgroundColor: 'var(--bg-surface)',
           borderRadius: '1.25rem',
           border: '1px solid var(--border-main)',
@@ -51,27 +58,48 @@ const AccessibleModal = ({
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
-          maxHeight: '90vh',
-          outline: 'none'
+          boxSizing: 'border-box',
+          outline: 'none',
         }}
       >
-        {/* Header */}
         <div
           style={{
-            padding: '1.25rem 1.5rem',
+            padding: 'clamp(1rem, 3vw, 1.5rem)',
             borderBottom: '1px solid var(--border-light)',
             display: 'flex',
-            alignItems: 'center',
+            alignItems: 'flex-start',
             justifyContent: 'space-between',
-            gap: '1rem'
+            gap: '0.85rem',
+            minWidth: 0,
           }}
         >
-          <div>
-            <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: '800', color: 'var(--text-primary)', fontFamily: 'var(--font-heading)' }}>
-              {title}
-            </h3>
+          <div style={{ minWidth: 0, flex: 1 }}>
+            {title && (
+              <h3
+                id={titleId}
+                style={{
+                  margin: 0,
+                  fontSize: 'clamp(1.05rem, 2.5vw, 1.25rem)',
+                  fontWeight: 800,
+                  color: 'var(--text-primary)',
+                  fontFamily: 'var(--font-heading)',
+                  lineHeight: 1.3,
+                  overflowWrap: 'anywhere',
+                }}
+              >
+                {title}
+              </h3>
+            )}
             {subtitle && (
-              <p style={{ margin: '0.25rem 0 0', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+              <p
+                style={{
+                  margin: '0.35rem 0 0',
+                  fontSize: '0.85rem',
+                  color: 'var(--text-muted)',
+                  lineHeight: 1.5,
+                  overflowWrap: 'anywhere',
+                }}
+              >
                 {subtitle}
               </p>
             )}
@@ -81,26 +109,55 @@ const AccessibleModal = ({
             onClick={onClose}
             aria-label="Close modal dialog"
             style={{
-              background: 'transparent',
-              border: 'none',
-              padding: '0.4rem',
+              flex: '0 0 2.75rem',
+              width: '2.75rem',
+              height: '2.75rem',
+              background: 'var(--glass-bg)',
+              border: '1px solid var(--border-light)',
+              padding: '0.55rem',
               cursor: 'pointer',
-              color: 'var(--text-muted)',
-              borderRadius: '0.5rem',
-              display: 'flex',
+              color: 'var(--text-primary)',
+              borderRadius: '0.65rem',
+              display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
-              transition: 'all 0.2s'
+              transition: 'background-color 0.2s, border-color 0.2s',
             }}
           >
             <X size={20} aria-hidden="true" focusable="false" />
           </button>
         </div>
 
-        {/* Content */}
-        <div style={{ padding: '1.5rem', overflowY: 'auto', flex: 1 }}>
+        <div
+          style={{
+            padding: 'clamp(1rem, 3vw, 1.5rem)',
+            overflowY: 'auto',
+            overflowX: 'hidden',
+            flex: '1 1 auto',
+            minHeight: 0,
+            boxSizing: 'border-box',
+          }}
+        >
           {children}
         </div>
+
+        {footer && (
+          <div
+            data-modal-footer
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'flex-end',
+              flexWrap: 'wrap',
+              gap: '0.65rem',
+              padding: '1rem clamp(1rem, 3vw, 1.5rem)',
+              borderTop: '1px solid var(--border-light)',
+              background: 'var(--bg-surface)',
+            }}
+          >
+            {footer}
+          </div>
+        )}
       </div>
     </div>
   );
