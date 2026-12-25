@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
-import FilterToolbar from './FilterToolbar';
+import FilterToolbar, { highlightSuggestionMatch } from './FilterToolbar';
 
 describe('FilterToolbar grouping and header (#566)', () => {
   const defaultProps = {
@@ -213,5 +213,22 @@ describe('FilterToolbar grouping and header (#566)', () => {
     expect(html).toContain('Filter services');
     expect(html).toContain('1 active');
     expect(html).toContain('id="service-filter-drawer-content"');
+  });
+});
+
+describe('search suggestion highlighting', () => {
+  it('highlights the first case-insensitive query match without changing the label text', () => {
+    const html = renderToStaticMarkup(
+      <span>{highlightSuggestionMatch('Driving Licence Services', 'driv')}</span>
+    );
+
+    expect(html).toContain('<mark');
+    expect(html).toContain('>Driv</mark>');
+    expect(html).toContain('ing Licence Services');
+  });
+
+  it('leaves labels unchanged when the query is empty or does not match', () => {
+    expect(renderToStaticMarkup(<span>{highlightSuggestionMatch('PAN Card', '')}</span>)).toBe('<span>PAN Card</span>');
+    expect(renderToStaticMarkup(<span>{highlightSuggestionMatch('PAN Card', 'passport')}</span>)).toBe('<span>PAN Card</span>');
   });
 });
