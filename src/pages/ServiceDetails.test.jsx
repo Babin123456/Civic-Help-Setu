@@ -24,6 +24,9 @@ describe('ServiceDetails', () => {
     const service = MOCK_SERVICES[0];
     const html = render(`/services/${service.id}`);
     expect(html).toContain(service.name);
+    expect(html).toContain(service.department);
+    expect(html).toContain('Responsible department / authority');
+    expect(html).toContain('Service mode: Online / Offline');
     expect(html).toContain('Report Access Barrier');
     expect(html).toContain('Print Visit Dossier');
     expect(html).toContain('Make checklist');

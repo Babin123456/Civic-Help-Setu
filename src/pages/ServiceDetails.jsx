@@ -12,7 +12,7 @@ import DocumentTypeExplainer from '../components/services/DocumentTypeExplainer'
 import EligibilityGlossaryLinks from '../components/services/EligibilityGlossaryLinks';
 import PlatformGuidanceNotice from '../components/services/PlatformGuidanceNotice';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { AlertOctagon, ArrowLeft, Bookmark, Calculator, Check, Link2, Printer, Share2, Zap, Users, Eye, CheckSquare, FileText, Sparkles, RotateCcw, Edit2, ShieldCheck, Mail, Leaf, Navigation, GitFork, ShieldAlert, Layers } from 'lucide-react';
+import { AlertOctagon, ArrowLeft, Bookmark, Calculator, Check, Link2, Printer, Share2, Zap, Users, Eye, CheckSquare, FileText, Sparkles, RotateCcw, Edit2, ShieldCheck, Mail, Leaf, Navigation, GitFork, ShieldAlert, Layers, Building2 } from 'lucide-react';
 import { getServiceById } from '../services/serviceCatalog';
 import RetiredServiceNotice from '../components/common/RetiredServiceNotice';
 import ServiceQrHandout from '../components/services/ServiceQrHandout';
@@ -326,27 +326,70 @@ const ServiceDetails = ({ previewService = null }) => {
               >
                 <span
                   style={{
-                    padding: '0.25rem 0.75rem',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    padding: '0.35rem 0.75rem',
                     background: 'var(--accent-light)',
                     color: 'var(--accent-main)',
+                    border: '1px solid var(--border-main)',
                     borderRadius: '99px',
-                    fontSize: '0.875rem',
-                    fontWeight: '600',
+                    fontSize: '0.82rem',
+                    fontWeight: 750,
                   }}
                 >
-                  {service.category}
+                  <Layers size={14} aria-hidden="true" />
+                  <span>{service.category || 'Uncategorised service'}</span>
                 </span>
 
-                <span
+                {service.type && (
+                  <span
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      padding: '0.35rem 0.7rem',
+                      border: '1px solid var(--border-light)',
+                      borderRadius: '99px',
+                      background: 'var(--glass-bg)',
+                      fontSize: '0.8rem',
+                      color: 'var(--text-secondary)',
+                      fontWeight: 650,
+                    }}
+                  >
+                    Service mode: {service.type}
+                  </span>
+                )}
+              </div>
+
+              {service.department && (
+                <div
+                  role="group"
+                  aria-label={`Issuing authority: ${service.department}`}
                   style={{
-                    fontSize: '0.875rem',
-                    color: 'var(--text-tertiary)',
-                    fontWeight: '500',
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: '0.65rem',
+                    width: 'fit-content',
+                    maxWidth: '100%',
+                    margin: '0 0 1rem',
+                    padding: '0.7rem 0.9rem',
+                    border: '1px solid var(--border-light)',
+                    borderRadius: '0.7rem',
+                    background: 'var(--glass-bg)',
+                    color: 'var(--text-secondary)',
                   }}
                 >
-                  {service.type}
-                </span>
-              </div>
+                  <Building2 size={17} color="var(--accent-main)" aria-hidden="true" style={{ flex: '0 0 auto', marginTop: '0.1rem' }} />
+                  <span style={{ minWidth: 0, display: 'grid', gap: '0.15rem' }}>
+                    <span style={{ color: 'var(--text-tertiary)', fontSize: '0.68rem', fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                      Responsible department / authority
+                    </span>
+                    <strong style={{ color: 'var(--text-primary)', fontSize: '0.9rem', lineHeight: 1.45, overflowWrap: 'anywhere' }}>
+                      {service.department}
+                    </strong>
+                  </span>
+                </div>
+              )}
 
               <h1
                 style={{
