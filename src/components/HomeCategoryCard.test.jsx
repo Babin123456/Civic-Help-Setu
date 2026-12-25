@@ -26,6 +26,9 @@ describe('home category guidance', () => {
     expect(html).toContain('href="/services?cat=Identity"');
     expect(html).toContain('Identity &amp; Docs');
     expect(html).toContain('proof of identity and address');
+    expect(html).toContain('Identity');
+    expect(html).toContain('Browse category');
+    expect(html).toContain('aria-hidden="true"');
   });
 
   it('does not render incomplete category records', () => {
