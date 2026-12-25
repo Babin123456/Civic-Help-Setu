@@ -39,3 +39,19 @@
     word-break: break-all;
   }
 }
+
+
+.checklist-print-controls--responsive { min-width: 0; }
+.checklist-print-controls__top { align-items: flex-start; }
+.checklist-print-controls__actions { align-items: center; }
+.checklist-print-controls__actions > a,
+.checklist-print-controls__actions > button { min-height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+.checklist-print-controls select { max-width: 100%; min-height: 2.75rem; }
+.checklist-print-controls fieldset { min-width: 0; }
+.checklist-print-controls fieldset label { min-height: 2rem; line-height: 1.45; }
+@media (max-width: 560px) {
+  .checklist-print-controls__top { align-items: stretch; }
+  .checklist-print-controls__actions { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
+  .checklist-print-controls__actions > a,
+  .checklist-print-controls__actions > button { width: 100%; }
+}
