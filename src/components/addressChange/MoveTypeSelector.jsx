@@ -1,4 +1,4 @@
-import { MapPin, Navigation, Compass } from 'lucide-react';
+import { MapPin, Navigation, Compass, CheckCircle2, Circle } from 'lucide-react';
 import { MOVE_TYPES, MOVE_TYPE_LABELS, MOVE_TYPE_DESCRIPTIONS } from '../../data/addressChangeContract';
 import { INDIAN_STATES_AND_UTS } from '../../data/jurisdictions';
 
@@ -47,7 +47,7 @@ export default function MoveTypeSelector({
         aria-label="Relocation scope options"
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 15rem), 1fr))',
           gap: '1rem',
           marginBottom: '1.25rem',
         }}
@@ -60,11 +60,16 @@ export default function MoveTypeSelector({
               key={type}
               role="radio"
               aria-checked={isSelected}
+              data-selected={isSelected ? 'true' : 'false'}
               onClick={() => onChangeMoveType(type)}
               style={{
                 display: 'flex',
                 flexDirection: 'column',
-                alignItems: 'flex-start',
+                alignItems: 'stretch',
+                width: '100%',
+                minWidth: 0,
+                minHeight: '7rem',
+                boxSizing: 'border-box',
                 textAlign: 'left',
                 padding: '1rem',
                 borderRadius: '0.5rem',
@@ -78,13 +83,19 @@ export default function MoveTypeSelector({
                 transition: 'all 0.15s ease-in-out',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
-                {getIcon(type)}
-                <span style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--text-primary)' }}>
-                  {MOVE_TYPE_LABELS[type]}
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.65rem', width: '100%', minWidth: 0, marginBottom: '0.55rem' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem', minWidth: 0 }}>
+                  <span aria-hidden="true" style={{ display: 'inline-flex', flex: '0 0 auto' }}>{getIcon(type)}</span>
+                  <span style={{ minWidth: 0, fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-primary)', overflowWrap: 'anywhere' }}>
+                    {MOVE_TYPE_LABELS[type]}
+                  </span>
+                </span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', flex: '0 0 auto', color: isSelected ? 'var(--accent-main)' : 'var(--text-tertiary)', fontSize: '0.7rem', fontWeight: 750 }}>
+                  {isSelected ? <CheckCircle2 size={18} aria-hidden="true" /> : <Circle size={17} aria-hidden="true" />}
+                  {isSelected ? 'Selected' : 'Select'}
                 </span>
               </div>
-              <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+              <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5, overflowWrap: 'anywhere' }}>
                 {MOVE_TYPE_DESCRIPTIONS[type]}
               </span>
             </button>
