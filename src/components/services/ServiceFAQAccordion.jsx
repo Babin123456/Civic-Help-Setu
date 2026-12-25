@@ -88,16 +88,35 @@ const ServiceFAQAccordion = ({ service }) => {
 
       {/* Category Pills */}
       {categories.length > 2 && (
-        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
+        <div
+          role="group"
+          aria-label="Filter frequently asked questions by category"
+          className="faq-category-tabs"
+          style={{
+            display: 'flex',
+            gap: '0.5rem',
+            flexWrap: 'nowrap',
+            overflowX: 'auto',
+            overscrollBehaviorX: 'contain',
+            padding: '0.25rem 0.1rem 0.65rem',
+            marginBottom: '1.25rem',
+            scrollbarWidth: 'thin',
+          }}
+        >
           {categories.map(cat => (
             <button
               key={cat}
               type="button"
+              aria-pressed={activeCategory === cat}
               onClick={() => setActiveCategory(cat)}
               style={{
-                fontSize: '0.75rem',
-                fontWeight: activeCategory === cat ? '700' : '500',
-                padding: '0.3rem 0.75rem',
+                flex: '0 0 auto',
+                minHeight: '2.5rem',
+                whiteSpace: 'nowrap',
+                fontSize: '0.78rem',
+                lineHeight: 1.2,
+                fontWeight: activeCategory === cat ? '750' : '600',
+                padding: '0.55rem 0.9rem',
                 borderRadius: '1rem',
                 border: `1px solid ${activeCategory === cat ? 'var(--accent-main, #3b82f6)' : 'var(--border-main)'}`,
                 background: activeCategory === cat ? 'var(--accent-main, #3b82f6)' : 'var(--glass-bg)',
