@@ -413,16 +413,21 @@ const CivicGlossaryModal = ({
             results.map((item) => (
               <div
                 key={item.id}
+                className="civic-glossary-result"
                 style={{
+                  display: 'grid',
+                  gap: '0.75rem',
+                  minWidth: 0,
                   padding: '1.1rem',
                   borderRadius: '0.75rem',
-                  background: 'rgba(255, 255, 255, 0.02)',
+                  background: 'var(--glass-bg, rgba(255, 255, 255, 0.02))',
                   border: '1px solid var(--border-light)',
+                  boxShadow: '0 2px 10px rgba(15, 23, 42, 0.05)',
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.4rem', flexWrap: 'wrap', gap: '0.4rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 0, flexWrap: 'wrap', gap: '0.6rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                    <h4 style={{ margin: 0, fontSize: '1.05rem', fontWeight: '800', color: 'var(--text-primary)' }}>
+                    <h4 style={{ margin: 0, fontSize: 'clamp(1.08rem, 2vw, 1.2rem)', lineHeight: 1.3, fontWeight: '800', color: 'var(--text-primary)', overflowWrap: 'anywhere' }}>
                       {item.term}
                     </h4>
                     <span
@@ -473,18 +478,18 @@ const CivicGlossaryModal = ({
                   </p>
                 )}
 
-                <p style={{ fontSize: '0.875rem', color: 'var(--text-primary)', margin: '0 0 0.45rem', lineHeight: '1.5' }}>
+                <p style={{ fontSize: '0.94rem', color: 'var(--text-primary)', margin: 0, padding: '0.8rem 0.9rem', borderInlineStart: '3px solid var(--accent-main)', borderRadius: '0.4rem', background: 'var(--bg-main)', lineHeight: 1.65 }}>
                   <strong>In Simple Terms:</strong> {item.meaning}
                 </p>
 
                 {item.example && (
-                  <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: '0 0 0.45rem' }}>
+                  <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.55 }}>
                     <strong>Example:</strong> {item.example}
                   </p>
                 )}
 
                 {item.context && (
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '0.6rem' }}>
+                  <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.55 }}>
                     <strong>When is it needed?</strong> {item.context}
                   </div>
                 )}
